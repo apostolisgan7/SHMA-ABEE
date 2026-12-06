@@ -44,6 +44,7 @@ $includes = [
     'includes/woocommerce/catalog-menu-sync.php',       // Catalog Menu category sync
     'includes/woocommerce/variation-icons.php',         // Positional swatch icons (Πάχος/Διάσταση Α-Β-Γ)
     'pages-hero.php',
+    'includes/maintenance-mode.php',  // Coming soon / maintenance mode (Settings → Maintenance Mode)
 ];
 
 

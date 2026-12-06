@@ -1019,6 +1019,12 @@ add_filter('get_terms', function ($terms, $taxonomies, $args) {
         return $terms;
     }
 
+    // Only term objects: 'fields' => ids / id=>name / count results must pass untouched
+    // (array_values below would drop their keys and break plugins like YITH filters).
+    if (! is_array($terms) || ! reset($terms) instanceof WP_Term) {
+        return $terms;
+    }
+
     $visible = ruined_visible_product_cat_ids();
 
     return array_values(array_filter($terms, function ($term) use ($visible) {

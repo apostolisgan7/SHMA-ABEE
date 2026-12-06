@@ -13,6 +13,7 @@ function rv_mm_opts() {
     return wp_parse_args(get_option(RV_MM_OPT, []), [
         'enabled' => 0,
         'title'   => 'Το νέο μας website <strong>έρχεται σύντομα</strong>',
+        'text'    => '',
         'email'   => 'support@shma.gr',
         'bg_id'   => 0, // image or video attachment ID
         'ips'     => '',
@@ -31,7 +32,8 @@ add_action('admin_init', function () {
         'sanitize_callback' => function ($in) {
             return [
                 'enabled' => empty($in['enabled']) ? 0 : 1,
-                'title'   => wp_kses($in['title'] ?? '', ['strong' => []]),
+                'title'   => wp_kses($in['title'] ?? '', ['strong' => [], 'br' => []]),
+                'text'    => sanitize_textarea_field($in['text'] ?? ''),
                 'email'   => sanitize_email($in['email'] ?? ''),
                 'bg_id'   => absint($in['bg_id'] ?? 0),
                 'ips'     => sanitize_textarea_field($in['ips'] ?? ''),
@@ -61,7 +63,8 @@ function rv_mm_page() {
             <?php settings_fields('rv_mm'); ?>
             <table class="form-table" role="presentation">
                 <tr><th>Ενεργό</th><td><label><input type="checkbox" name="<?= $n ?>[enabled]" value="1" <?php checked($o['enabled']); ?>> Οι επισκέπτες βλέπουν τη σελίδα αναμονής</label></td></tr>
-                <tr><th>Τίτλος</th><td><input class="large-text" name="<?= $n ?>[title]" value="<?= esc_attr($o['title']); ?>"><p class="description">Το κομμάτι μέσα σε &lt;strong&gt;…&lt;/strong&gt; βγαίνει πράσινο.</p></td></tr>
+                <tr><th>Τίτλος</th><td><input class="large-text" name="<?= $n ?>[title]" value="<?= esc_attr($o['title']); ?>"><p class="description">Το κομμάτι μέσα σε &lt;strong&gt;…&lt;/strong&gt; βγαίνει πράσινο· το &lt;br&gt; αλλάζει γραμμή.</p></td></tr>
+                <tr><th>Μήνυμα (προαιρετικό)</th><td><textarea class="large-text" rows="3" name="<?= $n ?>[text]"><?= esc_textarea($o['text']); ?></textarea></td></tr>
                 <tr><th>Email κουμπιού</th><td><input class="regular-text" name="<?= $n ?>[email]" value="<?= esc_attr($o['email']); ?>"></td></tr>
                 <tr><th>Φόντο (εικόνα ή βίντεο)</th><td>
                     <input type="hidden" id="rv-mm-bg" name="<?= $n ?>[bg_id]" value="<?= (int) $o['bg_id']; ?>">
@@ -134,9 +137,10 @@ add_action('template_redirect', function () {
         .wrap{position:relative;min-height:100vh;display:flex;flex-direction:column;padding:28px 52px 5vh}
         main{flex:1;display:flex;flex-direction:column;justify-content:center}
         .logo{display:block;align-self:flex-start;height:44px;width:auto;margin-bottom:2.5rem;filter:brightness(0) invert(1)}
-        h1{font-size:clamp(2.6rem,4.5vw,5rem);font-weight:400;line-height:1.05;margin:0 0 3rem;max-width:900px}
+        h1{font-size:clamp(2.6rem,4.5vw,5rem);font-weight:400;line-height:1.05;margin:0 0 1.5rem;max-width:900px}
         h1 strong{color:rgb(0,171,69);font-weight:400}
-        p{font-size:clamp(15px,4vw,1.1rem);line-height:1.25;margin:0 0 3rem;max-width:520px;text-wrap:balance}
+        p{font-size:clamp(15px,4vw,1.1rem);line-height:1.25;margin:0 0 2rem;max-width:520px;text-wrap:balance}
+        h1+.btn{margin-top:1.5rem}
         .btns{display:flex;flex-wrap:wrap;gap:20px 40px}
         .btn{display:inline-flex;align-items:center;gap:1.2rem;color:#f8f8f8;text-decoration:none;font-size:17px;font-weight:400;line-height:1}
         .btn i{width:42px;height:42px;border:1px solid rgb(0,171,69);border-radius:4px;display:grid;place-items:center;transition:background .3s}
@@ -156,7 +160,8 @@ add_action('template_redirect', function () {
     <div class="wrap">
         <main>
             <?php if ($logo): ?><img class="logo" src="<?= esc_url($logo); ?>" alt="<?= esc_attr(get_bloginfo('name')); ?>"><?php endif; ?>
-            <h1><?= wp_kses($o['title'], ['strong' => []]); ?></h1>
+            <h1><?= wp_kses($o['title'], ['strong' => [], 'br' => []]); ?></h1>
+            <?php if ($o['text']): ?><p><?= nl2br(esc_html($o['text'])); ?></p><?php endif; ?>
             <?php if ($o['email']): ?>
                 <a class="btn" href="mailto:<?= esc_attr($o['email']); ?>"><i><svg viewBox="0 0 7 9"><path d="M.98.98l4.15 3.5L.98 8" stroke="#fff" stroke-width="1.95" stroke-linecap="round" fill="none"/></svg></i>Επικοινωνήστε μαζί μας</a>
             <?php endif; ?>

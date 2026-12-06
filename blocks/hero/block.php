@@ -14,11 +14,11 @@ if ($video_url) {
 
     $poster = !empty($image['url']) ? esc_url($image['url']) : '';
 
-    // Self-hosted video — no autoplay in HTML, JS plays on desktop only
+    // Self-hosted video — autoplays right away (muted); the poster is the hero image
     if (preg_match('/\.(mp4|webm|ogg)$/i', $video_url)) {
         $video_type = 'self';
         $video_embed = '
-            <video class="hero-video" muted loop playsinline preload="none" poster="' . $poster . '">
+            <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="' . $poster . '">
                 <source src="'.esc_url($video_url).'" type="video/mp4">
             </video>';
     }

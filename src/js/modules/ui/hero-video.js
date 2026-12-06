@@ -2,14 +2,14 @@ export function initHeroVideo() {
     const wrapper = document.querySelector('.home-hero__video-wrapper');
     if (!wrapper) return;
 
-    const startVideo = () => {
-        // Self-hosted video
-        const video = wrapper.querySelector('video.hero-video');
-        if (video) {
-            video.play().catch(() => {});
-            return;
-        }
+    // Self-hosted video: autoplay is in the HTML; just retry if the browser blocked it. No wait for page load.
+    const video = wrapper.querySelector('video.hero-video');
+    if (video) {
+        video.play().catch(() => {});
+        return;
+    }
 
+    const startVideo = () => {
         // YouTube / Vimeo iframe
         const iframe = wrapper.querySelector('iframe.hero-video--iframe');
         if (iframe && iframe.dataset.src) {

@@ -28,7 +28,7 @@ if ($is_product_search) {
 
     $default_hero_image = get_field('product_hero_default_image', 'option');
     $image_url = $default_hero_image
-            ? wp_get_attachment_image_url($default_hero_image, 'large')
+            ? wp_get_attachment_image_url($default_hero_image, 'full')
             : get_template_directory_uri() . '/src/img/default.png';
 
     $search_term = get_search_query();
@@ -52,7 +52,7 @@ if ($is_product_search) {
 // --------------------------------------------------
 elseif ($is_shop_page && $shop_has_acf) {
 
-    $image_url = get_the_post_thumbnail_url($shop_page_id, 'large');
+    $image_url = get_the_post_thumbnail_url($shop_page_id, 'full');
     $video_url = get_field('video', $shop_page_id);
     $acf_title = get_field('title', $shop_page_id);
 
@@ -72,7 +72,7 @@ elseif (is_product_taxonomy()) {
 
     $default_hero_image = get_field('product_hero_default_image', 'option');
     $image_url = $default_hero_image
-            ? wp_get_attachment_image_url($default_hero_image, 'large')
+            ? wp_get_attachment_image_url($default_hero_image, 'full')
             : get_template_directory_uri() . '/src/img/default.png';
 
     $title = 'Αποτελέσματα για “' . single_term_title('', false) . '”';
@@ -91,7 +91,7 @@ elseif ($is_wc_listing) {
 
     $default_hero_image = get_field('product_hero_default_image', 'option');
     $image_url = $default_hero_image
-            ? wp_get_attachment_image_url($default_hero_image, 'large')
+            ? wp_get_attachment_image_url($default_hero_image, 'full')
             : get_template_directory_uri() . '/src/img/default.png';
 
     $title = 'Όλα τα προϊόντα';
@@ -107,7 +107,7 @@ elseif ($is_wc_listing) {
 // --------------------------------------------------
 else {
 
-    $image_url = get_the_post_thumbnail_url(get_the_ID(), 'large');
+    $image_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
     $video_url = get_field('video');
     $acf_title = get_field('title');
 

@@ -107,6 +107,7 @@
         max-width: 250px;
         height: auto;
         display: block;
+        filter: brightness(0); // logo always black
       }
 
       .footer-social {

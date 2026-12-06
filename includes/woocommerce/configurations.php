@@ -194,6 +194,8 @@ add_action('template_redirect', function () {
 function ruined_custom_related_products_args($args)
 {
     $args['posts_per_page'] = 8; // Ο αριθμός των προϊόντων που θέλεις     // Προαιρετικά, ορίζεις και στήλες
+    $args['order'] = 'asc'; // default 'desc' reverses the list
+    $args['orderby'] = 'none'; // keep the order from the filter below: manual picks first
     return $args;
 }
 
@@ -228,6 +230,25 @@ add_filter('woocommerce_get_related_product_cat_terms', function ($term_ids, $pr
 }, 10, 2);
 
 add_filter('woocommerce_product_related_posts_relate_by_tag', '__return_false');
+
+/**
+ * Manual picks first: products chosen in Linked Products → Upsells are always shown
+ * in "Σχετικά προϊόντα", and the remaining slots are filled automatically from the
+ * subcategory. Pick none = fully automatic; pick as many as the limit = fully manual.
+ * (Upsells aren't rendered anywhere else in this theme, so there's no duplicate section.)
+ */
+// WooCommerce shuffles AFTER the filter below, which would bury the manual picks.
+add_filter('woocommerce_product_related_posts_shuffle', '__return_false');
+
+add_filter('woocommerce_related_products', function ($related, $product_id, $args) {
+    $product = wc_get_product($product_id);
+    $manual  = $product ? array_filter($product->get_upsell_ids(), fn ($id) => get_post_status($id) === 'publish') : [];
+    sort($related); // WooCommerce shuffles per request; stable order instead
+    if (!$manual) {
+        return $related;
+    }
+    return array_slice(array_values(array_unique(array_merge($manual, $related))), 0, (int) ($args['limit'] ?? 8));
+}, 10, 3);
 
 
 // ========================

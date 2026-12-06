@@ -156,16 +156,33 @@
       height: auto;
       flex-direction: column;
     }
+    &__year {
+      font-size: 42px;
+    }
+    &__bottom p {
+      font-size: 17px;
+    }
+    &__text p {
+      font-size: 13px;
+    }
+    // all bullets share the viewport width, never clipped
     &__pagination {
       display: flex;
-      gap: 12px;
+      gap: 6px;
       align-items: center;
       margin-top: 0;
       position: absolute;
       bottom: 60px !important;
-      width: fit-content !important;
-      left: 50% !important;
-      transform: translateX(-50%) !important;
+      left: 20px !important;
+      right: 20px !important;
+      width: auto !important;
+      transform: none !important;
+
+      .swiper-pagination-bullet {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+      }
     }
   }
 }

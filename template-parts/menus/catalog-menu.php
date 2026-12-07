@@ -116,7 +116,7 @@ if ($menu_items) {
                             <a href="#" class="js-auth-modal-trigger">o λογαριασμοσ μου</a>
                         <?php endif; ?>
                         <a href="<?php echo esc_url(function_exists('tinv_url_wishlist_default') ? tinv_url_wishlist_default() : '#'); ?>">AΓΑΠΗΜΕΝΑ ΠΡΟΙΟΝΤΑ</a>
-                        <a href="<?php echo esc_url(home_url('/epikoinonia/')); ?>">επικοινωνια με πωλησεισ</a>
+                        <a href="<?php echo esc_url(home_url('/epikoinonia/')); ?>">επικοινωνια με το τμημα πωλησεων</a>
                     </div>
                 </div>
             </div>
@@ -156,8 +156,8 @@ if ($menu_items) {
 
                         <div class="mega-bottom">
                             <div class="footer-links">
-                                <span>ολα τα προιοντα μασ</span>
-                                <span><?php esc_html_e( 'πόροι προϊόντων', 'ruined' ); ?></span>
+                                <a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">ολα τα προιοντα</a>
+                                <?php /* <span><?php esc_html_e( 'πόροι προϊόντων', 'ruined' ); ?></span> */ ?>
                             </div>
                         </div>
 

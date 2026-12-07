@@ -44,7 +44,7 @@
                 <div class="help_top">
                     <h4><?php esc_html_e('Βοήθεια', 'ruined'); ?></h4>
                     <?php
-                    $faq_url     = get_permalink(get_page_by_path('faq'))     ?: home_url('/sychnes-erotiseis/');
+                    $faq_url     = home_url('/sychnes-erotiseis/');
                     $contact_url = get_permalink(get_page_by_path('contact')) ?: home_url('/epikinonia/');
                     $account_url = wc_get_page_permalink('myaccount');
                     ?>

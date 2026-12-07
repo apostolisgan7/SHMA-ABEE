@@ -26,7 +26,7 @@ $boxes = get_field('info_boxes');
 
                     $bg = $b_image ? $b_image['url'] : '';
                     $url = $b_link ? $b_link['url'] : '#';
-                    $label = $b_link ? $b_link['title'] : 'Δείτε περισσότερα';
+                    $label = $b_link ? $b_link['title'] : __('Δείτε περισσότερα', 'shma');
                     ?>
                     <a href="<?php echo esc_url($url); ?>" class="uibox"
                        style="background-image: url('<?php echo esc_url($bg); ?>');">

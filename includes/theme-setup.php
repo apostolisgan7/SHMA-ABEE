@@ -9,7 +9,7 @@ add_action('current_screen', 'ruined_ensure_featured_image_support'); // Changed
 
 function ruined_theme_setup() {
     // Load theme translations
-    load_theme_textdomain('ruined', get_template_directory() . '/languages');
+    load_theme_textdomain('shma', get_template_directory() . '/languages');
 
     // Let WordPress manage the document title
     add_theme_support('title-tag');
@@ -32,18 +32,18 @@ function ruined_theme_setup() {
     
     // Register navigation menus
     register_nav_menus([
-            'primary'          => __('Primary Menu', 'ruined'),
-            'catalog-menu'      => __('Catalog Menu', 'ruined'),
-            'mobile-menu'       => __('Mobile Menu', 'ruined'),
-            'social-menu'       => __('Social Menu', 'ruined'),
-            'support-menu'      => __('Support / Contact Menu', 'ruined'),
-            'bottom-main-menu'  => __('Main Menu Bottom', 'ruined'),
+            'primary'          => __('Primary Menu', 'shma'),
+            'catalog-menu'      => __('Catalog Menu', 'shma'),
+            'mobile-menu'       => __('Mobile Menu', 'shma'),
+            'social-menu'       => __('Social Menu', 'shma'),
+            'support-menu'      => __('Support / Contact Menu', 'shma'),
+            'bottom-main-menu'  => __('Main Menu Bottom', 'shma'),
         // Νέα Footer Menus
-            'footer-col-1'      => __('Footer Column 1 (About)', 'ruined'),
-            'footer-col-2'      => __('Footer Column 2 (Services)', 'ruined'),
-            'footer-col-3'      => __('Footer Column 3 (Legal)', 'ruined'),
-            'footer-col-4'      => __('Footer Column 4 (Contact)', 'ruined'),
-            'footer-social'     => __('Footer Social', 'ruined'),
+            'footer-col-1'      => __('Footer Column 1 (About)', 'shma'),
+            'footer-col-2'      => __('Footer Column 2 (Services)', 'shma'),
+            'footer-col-3'      => __('Footer Column 3 (Legal)', 'shma'),
+            'footer-col-4'      => __('Footer Column 4 (Contact)', 'shma'),
+            'footer-social'     => __('Footer Social', 'shma'),
     ]);
 }
 

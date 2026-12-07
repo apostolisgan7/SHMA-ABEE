@@ -51,7 +51,7 @@ do_action('woocommerce_before_mini_cart'); ?>
                     ?>
                     <?php if ($sku) : ?>
                         <span class="mini-cart__sku">
-                              <?php esc_html_e( 'Κωδικός:', 'ruined' ); ?> <?php echo esc_html($sku); ?>
+                              <?php esc_html_e( 'Κωδικός:', 'shma' ); ?> <?php echo esc_html($sku); ?>
                              </span>
                     <?php endif; ?>
                     <p class="mini-cart__title">
@@ -82,16 +82,16 @@ do_action('woocommerce_before_mini_cart'); ?>
 
     <div class="mini-cart__footer">
         <div class="mini-cart__subtotal">
-            <span><?php esc_html_e('Υποσύνολο', 'ruined'); ?></span>
+            <span><?php esc_html_e('Υποσύνολο', 'shma'); ?></span>
             <strong><?php echo WC()->cart->get_cart_subtotal(); ?></strong>
         </div>
 
         <a href="<?php echo wc_get_cart_url(); ?>" class="button button--primary">
-            <?php esc_html_e( 'Προβολή καλαθιού', 'ruined' ); ?>
+            <?php esc_html_e( 'Προβολή καλαθιού', 'shma' ); ?>
         </a>
 
         <a href="<?php echo wc_get_checkout_url(); ?>" class="button button--checkout">
-            <?php esc_html_e( 'Ολοκλήρωση παραγγελίας', 'ruined' ); ?>
+            <?php esc_html_e( 'Ολοκλήρωση παραγγελίας', 'shma' ); ?>
         </a>
     </div>
 
@@ -101,7 +101,7 @@ do_action('woocommerce_before_mini_cart'); ?>
         $svg = get_template_directory() . '/src/img/icons/empty-cart.svg';
         if (file_exists($svg)) echo file_get_contents($svg);
         ?>
-        <p>Το καλάθι σας είναι άδειο</p>
+        <p><?php esc_html_e('Το καλάθι σας είναι άδειο', 'shma'); ?></p>
     </div>
 <?php endif; ?>
 

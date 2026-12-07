@@ -36,13 +36,13 @@ $as_carousel = is_array($items) && count($items) > 3;
 
             <?php if ($as_carousel): ?>
                 <div class="rv-hp__navwrap">
-                    <button class="rv-hp__nav rv-hp__nav--prev" aria-label="<?php esc_attr_e('Προηγούμενο','ruined'); ?>">
+                    <button class="rv-hp__nav rv-hp__nav--prev" aria-label="<?php esc_attr_e('Προηγούμενο','shma'); ?>">
                         <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M6.68422 11.4943L0.911987 6.20308L6.68422 0.911865" stroke="black" stroke-width="1.82386" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
 
                     </button>
-                    <button class="rv-hp__nav rv-hp__nav--next" aria-label="<?php esc_attr_e('Επόμενο','ruined'); ?>">
+                    <button class="rv-hp__nav rv-hp__nav--next" aria-label="<?php esc_attr_e('Επόμενο','shma'); ?>">
                         <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.911971 0.911955L6.6842 6.20317L0.91197 11.4944" stroke="black" stroke-width="1.82386" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>

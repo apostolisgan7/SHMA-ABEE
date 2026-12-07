@@ -44,7 +44,7 @@
             <button
                     :class="{ active: view === 'grid' }"
                     @click="setView('grid')"
-                    aria-label="Προβολή σε Grid"
+                    aria-label="<?php esc_attr_e('Προβολή σε Grid', 'shma'); ?>"
             >
                 <span x-show="view === 'grid'" x-cloak><?php if (file_exists($grid_active_svg)) echo file_get_contents($grid_active_svg); ?></span>
                 <span x-show="view !== 'grid'" x-cloak><?php if (file_exists($grid_inactive_svg)) echo file_get_contents($grid_inactive_svg); ?></span>
@@ -53,7 +53,7 @@
             <button
                     :class="{ active: view === 'list' }"
                     @click="setView('list')"
-                    aria-label="Προβολή σε Λίστα"
+                    aria-label="<?php esc_attr_e('Προβολή σε Λίστα', 'shma'); ?>"
             >
                 <span x-show="view === 'list'" x-cloak><?php if (file_exists($list_active_svg)) echo file_get_contents($list_active_svg); ?></span>
                 <span x-show="view !== 'list'" x-cloak><?php if (file_exists($list_inactive_svg)) echo file_get_contents($list_inactive_svg); ?></span>

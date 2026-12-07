@@ -39,7 +39,7 @@ get_header();
                             <?php echo get_avatar($author_id, 56, '', '', ['class' => 'rv-post-card__avatar']); ?>
                             <div>
                                 <strong>ΣΗΜΑ</strong>
-                                <span><?php $n = rv_reading_time(); printf(esc_html__('Χρόνος Ανάγνωσης: %d %s', 'ruined'), $n, $n === 1 ? 'λεπτό' : 'λεπτά'); ?></span>
+                                <span><?php $n = rv_reading_time(); printf(esc_html__('Χρόνος Ανάγνωσης: %d %s', 'shma'), $n, $n === 1 ? 'λεπτό' : 'λεπτά'); ?></span>
                             </div>
                         </div>
                     </header>
@@ -48,12 +48,12 @@ get_header();
                         <button type="button" class="rv-single-post__copy"
                                 @click="navigator.clipboard.writeText('<?php echo esc_js($url); ?>').then(() => { copied = true; setTimeout(() => copied = false, 2000) })">
                             <svg width="22" height="22" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.4777 8.62268H22.1732C22.982 8.62268 23.7829 8.78199 24.5302 9.09151C25.2774 9.40103 25.9564 9.85471 26.5283 10.4266C27.1002 10.9986 27.5539 11.6775 27.8634 12.4248C28.1729 13.172 28.3322 13.9729 28.3322 14.7818C28.3322 15.5906 28.1729 16.3915 27.8634 17.1387C27.5539 17.886 27.1002 18.565 26.5283 19.1369C25.9564 19.7088 25.2774 20.1625 24.5302 20.472C23.7829 20.7815 22.982 20.9408 22.1732 20.9408H18.4777M11.0868 20.9408H7.3914C6.58258 20.9408 5.78168 20.7815 5.03443 20.472C4.28717 20.1625 3.6082 19.7088 3.03628 19.1369C1.88123 17.9818 1.23233 16.4152 1.23233 14.7818C1.23233 13.1483 1.88123 11.5817 3.03628 10.4266C4.19133 9.27158 5.75792 8.62268 7.3914 8.62268H11.0868" stroke="currentColor" stroke-width="2.46363" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.85352 14.7817H19.708" stroke="currentColor" stroke-width="2.46363" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            <span x-show="!copied"><?php esc_html_e('Αντιγραφή Συνδέσμου', 'ruined'); ?></span>
-                            <span x-show="copied" x-cloak><?php esc_html_e('Ο σύνδεσμος αντιγράφηκε', 'ruined'); ?></span>
+                            <span x-show="!copied"><?php esc_html_e('Αντιγραφή Συνδέσμου', 'shma'); ?></span>
+                            <span x-show="copied" x-cloak><?php esc_html_e('Ο σύνδεσμος αντιγράφηκε', 'shma'); ?></span>
                         </button>
 
                         <div class="rv-single-post__share">
-                            <span><?php esc_html_e('Δημοσίευση:', 'ruined'); ?></span>
+                            <span><?php esc_html_e('Δημοσίευση:', 'shma'); ?></span>
                             <?php foreach ($share as $key => $item) : ?>
                                 <a href="<?php echo esc_url($item['href']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($item['label']); ?>">
                                     <?php if ($key === 'in') : ?>
@@ -97,10 +97,10 @@ get_header();
             <section class="rv-related-posts section-full-width">
                 <div class="container sec_padding">
                     <div class="rv-related-posts__head">
-                        <h2><?php esc_html_e('Σχετικά Άρθρα', 'ruined'); ?></h2>
+                        <h2><?php esc_html_e('Σχετικά Άρθρα', 'shma'); ?></h2>
                         <?php
                         rv_button_arrow([
-                            'text'     => __('Όλα τα Άρθρα', 'ruined'),
+                            'text'     => __('Όλα τα Άρθρα', 'shma'),
                             'url'      => rv_get_blog_url(),
                             'variant'  => 'black',
                             'register' => false,

@@ -64,7 +64,7 @@ if ($menu_items) {
                     </svg>
 
                 </div>
-                <h2 class="mega-title mega-animate-header">Κατάλογος Προϊόντων</h2>
+                <h2 class="mega-title mega-animate-header"><?php esc_html_e('Κατάλογος Προϊόντων', 'shma'); ?></h2>
             </div>
 
             <button class="mega-close mega-animate-header" type="button" data-catalog-close>
@@ -74,7 +74,7 @@ if ($menu_items) {
 
         <div class="mega-grid">
             <div class="mega-left">
-                <h3 class="column-label mega-animate-header">Κεντρικές Κατηγορίες</h3>
+                <h3 class="column-label mega-animate-header"><?php esc_html_e('Κεντρικές Κατηγορίες', 'shma'); ?></h3>
                 <div class="mega-left-list">
 
                     <?php foreach ($parents as $parent):
@@ -97,7 +97,7 @@ if ($menu_items) {
                     <?php endforeach; ?>
                     <?php
                     rv_button_arrow([
-                            'text' => __('Όλες οι κατηγορίες', 'ruined'),
+                            'text' => __('Όλες οι κατηγορίες', 'shma'),
                             'url' => '/shop/',
                             'target' => '_self',
                             'variant' => 'black',
@@ -111,12 +111,12 @@ if ($menu_items) {
                 <div class="left-footer mega-animate-right">
                     <div class="mega-very-bottom mega-animate-header">
                         <?php if (is_user_logged_in()) : ?>
-                            <a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>">o λογαριασμοσ μου</a>
+                            <a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>"><?php esc_html_e('o λογαριασμοσ μου', 'shma'); ?></a>
                         <?php else : ?>
-                            <a href="#" class="js-auth-modal-trigger">o λογαριασμοσ μου</a>
+                            <a href="#" class="js-auth-modal-trigger"><?php esc_html_e('o λογαριασμοσ μου', 'shma'); ?></a>
                         <?php endif; ?>
-                        <a href="<?php echo esc_url(function_exists('tinv_url_wishlist_default') ? tinv_url_wishlist_default() : '#'); ?>">AΓΑΠΗΜΕΝΑ ΠΡΟΙΟΝΤΑ</a>
-                        <a href="<?php echo esc_url(home_url('/epikoinonia/')); ?>">επικοινωνια με το τμημα πωλησεων</a>
+                        <a href="<?php echo esc_url(function_exists('tinv_url_wishlist_default') ? tinv_url_wishlist_default() : '#'); ?>"><?php esc_html_e('AΓΑΠΗΜΕΝΑ ΠΡΟΙΟΝΤΑ', 'shma'); ?></a>
+                        <a href="<?php echo esc_url(home_url('/epikoinonia/')); ?>"><?php esc_html_e('επικοινωνια με το τμημα πωλησεων', 'shma'); ?></a>
                     </div>
                 </div>
             </div>
@@ -144,7 +144,7 @@ if ($menu_items) {
 
                         <?php
                         rv_button_arrow([
-                                'text' => __('Όλα τα προιόντα', 'ruined'),
+                                'text' => __('Όλα τα προιόντα', 'shma'),
                                 'url' => $parent->url,
                                 'target' => '_self',
                                 'variant' => 'black',
@@ -156,8 +156,8 @@ if ($menu_items) {
 
                         <div class="mega-bottom">
                             <div class="footer-links">
-                                <a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">ολα τα προιοντα</a>
-                                <?php /* <span><?php esc_html_e( 'πόροι προϊόντων', 'ruined' ); ?></span> */ ?>
+                                <a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>"><?php esc_html_e('ολα τα προιοντα', 'shma'); ?></a>
+                                <?php /* <span><?php esc_html_e( 'πόροι προϊόντων', 'shma' ); ?></span> */ ?>
                             </div>
                         </div>
 

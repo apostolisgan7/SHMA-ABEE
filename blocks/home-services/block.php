@@ -40,7 +40,7 @@ $items = is_array($items) ? array_slice($items, 0, 3) : [];
                     $btn_target = $button_link['target'] ?? '_self';
 
                     rv_button_arrow([
-                            'text' => $btn_title ?: __('Όλες οι υπηρεσίες μας', 'ruined'),
+                            'text' => $btn_title ?: __('Όλες οι υπηρεσίες μας', 'shma'),
                             'url' => $btn_url,
                             'target' => $btn_target,
                             'variant' => 'black',

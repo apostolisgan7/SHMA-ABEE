@@ -30,7 +30,7 @@ function ruined_maybe_render_sima_docs_route() {
     }
 
     if (!current_user_can('manage_options')) {
-        wp_die(esc_html__('Δεν έχεις δικαίωμα πρόσβασης σε αυτή τη σελίδα.', 'ruined'), '', ['response' => 403]);
+        wp_die(esc_html__('Δεν έχεις δικαίωμα πρόσβασης σε αυτή τη σελίδα.', 'shma'), '', ['response' => 403]);
     }
 
     ruined_render_sima_docs_standalone_page();
@@ -408,7 +408,7 @@ function ruined_admin_docs_shared_script($has_toc = false) {
 
 function ruined_render_admin_docs_page() {
     if (!current_user_can('manage_options')) {
-        wp_die(esc_html__('Δεν έχεις δικαίωμα πρόσβασης σε αυτή τη σελίδα.', 'ruined'));
+        wp_die(esc_html__('Δεν έχεις δικαίωμα πρόσβασης σε αυτή τη σελίδα.', 'shma'));
     }
 
     $path = ruined_admin_docs_file_path();
@@ -514,7 +514,7 @@ function ruined_render_sima_docs_standalone_page() {
     $path = ruined_admin_docs_file_path();
 
     if (!file_exists($path)) {
-        wp_die(esc_html__('Το αρχείο woocommerce-admin-docs.md δεν βρέθηκε στο theme.', 'ruined'));
+        wp_die(esc_html__('Το αρχείο woocommerce-admin-docs.md δεν βρέθηκε στο theme.', 'shma'));
     }
 
     $markdown = ruined_admin_docs_resolve_assets_url(file_get_contents($path));

@@ -48,7 +48,7 @@ function sigma_turnstile_error() {
 
     $token = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : '';
     if ( $token === '' ) {
-        return __( 'Η επαλήθευση ασφαλείας δεν ολοκληρώθηκε. Δοκίμασε ξανά.', 'ruined' );
+        return __( 'Η επαλήθευση ασφαλείας δεν ολοκληρώθηκε. Δοκίμασε ξανά.', 'shma' );
     }
 
     $response = wp_remote_post( 'https://challenges.cloudflare.com/turnstile/v0/siteverify', [
@@ -67,7 +67,7 @@ function sigma_turnstile_error() {
 
     $body = json_decode( wp_remote_retrieve_body( $response ), true );
     if ( empty( $body['success'] ) ) {
-        return __( 'Η επαλήθευση ασφαλείας απέτυχε. Δοκίμασε ξανά.', 'ruined' );
+        return __( 'Η επαλήθευση ασφαλείας απέτυχε. Δοκίμασε ξανά.', 'shma' );
     }
 
     return null;

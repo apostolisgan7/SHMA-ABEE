@@ -12,9 +12,9 @@ if (!defined('RUINED_VERSION')) {
 // Register shop sidebar
 add_action('widgets_init', function() {
     register_sidebar(array(
-        'name'          => esc_html__('Shop Sidebar', 'ruined'),
+        'name'          => esc_html__('Shop Sidebar', 'shma'),
         'id'            => 'sidebar-shop',
-        'description'   => esc_html__('Add widgets here to appear in your shop sidebar.', 'ruined'),
+        'description'   => esc_html__('Add widgets here to appear in your shop sidebar.', 'shma'),
         'before_widget' => '<section id="%1$s" class="widget %2$s mb-8">',
         'after_widget'  => '</section>',
         'before_title'  => '<h3 class="widget-title text-lg font-semibold mb-4">',

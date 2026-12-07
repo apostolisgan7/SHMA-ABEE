@@ -113,7 +113,7 @@ if ($video_url) {
 
                 if (!empty($button)) {
                     rv_button_arrow([
-                            'text'          => $button['title'] ?? 'Επικοινωνήστε μαζί μας',
+                            'text'          => $button['title'] ?? __('Επικοινωνήστε μαζί μας', 'shma'),
                             'url'           => $button['url'] ?? '#',
                             'target'        => $button['target'] ?? '_self',
                             'variant'       => 'white',
@@ -162,7 +162,7 @@ if ($video_url) {
                             </h3>
 
                             <div class="hero-box__link">
-                                <?= esc_html($box['link']['title'] ?: 'Διάβασε περισσότερα'); ?>
+                                <?= esc_html($box['link']['title'] ?: __('Διάβασε περισσότερα', 'shma')); ?>
 
                                 <span class="hero-box__icon">
                                     <svg width="7" height="9" viewBox="0 0 7 9">

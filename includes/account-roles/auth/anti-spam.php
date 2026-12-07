@@ -26,7 +26,7 @@ function sigma_render_registration_trap_fields() {
     $hp_id = wp_unique_id( 'sigma_hp_' );
     ?>
     <div class="sigma-hp" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
-        <label for="<?php echo esc_attr( $hp_id ); ?>">Αφήστε αυτό το πεδίο κενό</label>
+        <label for="<?php echo esc_attr( $hp_id ); ?>"><?php esc_html_e('Αφήστε αυτό το πεδίο κενό', 'shma'); ?></label>
         <input type="text" id="<?php echo esc_attr( $hp_id ); ?>" name="sigma_hp_field" value="" tabindex="-1" autocomplete="off">
     </div>
     <input type="hidden" name="sigma_form_ts" value="<?php echo esc_attr( $ts . '|' . wp_hash( 'sigma_reg_ts|' . $ts ) ); ?>">
@@ -41,19 +41,19 @@ function sigma_render_registration_trap_fields() {
 function sigma_registration_trap_error() {
     // Honeypot filled → bot.
     if ( ! empty( $_POST['sigma_hp_field'] ) ) {
-        return __( 'Security error.', 'ruined' );
+        return __( 'Security error.', 'shma' );
     }
 
     // Signed timestamp missing/forged → bot (or a form posted without loading the page).
     $raw   = isset( $_POST['sigma_form_ts'] ) ? sanitize_text_field( wp_unslash( $_POST['sigma_form_ts'] ) ) : '';
     $parts = explode( '|', $raw );
     if ( count( $parts ) !== 2 || ! ctype_digit( $parts[0] ) || ! hash_equals( wp_hash( 'sigma_reg_ts|' . $parts[0] ), $parts[1] ) ) {
-        return __( 'Security error.', 'ruined' );
+        return __( 'Security error.', 'shma' );
     }
 
     // Submitted too fast → bot.
     if ( time() - (int) $parts[0] < SIGMA_REG_MIN_SECONDS ) {
-        return __( 'Η φόρμα στάλθηκε πολύ γρήγορα. Δοκίμασε ξανά σε λίγα δευτερόλεπτα.', 'ruined' );
+        return __( 'Η φόρμα στάλθηκε πολύ γρήγορα. Δοκίμασε ξανά σε λίγα δευτερόλεπτα.', 'shma' );
     }
 
     return null;
@@ -69,7 +69,7 @@ function sigma_registration_success_limit_error() {
 
     if ( ! $rl['allowed'] ) {
         return sprintf(
-            __( 'Πολλές εγγραφές από αυτή τη σύνδεση. Δοκίμασε ξανά σε %d λεπτά.', 'ruined' ),
+            __( 'Πολλές εγγραφές από αυτή τη σύνδεση. Δοκίμασε ξανά σε %d λεπτά.', 'shma' ),
             (int) ceil( $rl['retry_after'] / 60 )
         );
     }

@@ -19,7 +19,7 @@ function ruined_sync_catalog_menu_categories() {
     if ( ! $menu_id ) {
         return new WP_Error(
             'ruined_no_catalog_menu',
-            __( 'Δεν έχει ανατεθεί menu στο location "Catalog Menu" (Εμφάνιση → Μενού).', 'ruined' )
+            __( 'Δεν έχει ανατεθεί menu στο location "Catalog Menu" (Εμφάνιση → Μενού).', 'shma' )
         );
     }
 
@@ -213,7 +213,7 @@ add_action( 'admin_post_ruined_sync_catalog_menu', 'ruined_handle_catalog_menu_s
 function ruined_handle_catalog_menu_sync_request() {
 
     if ( ! current_user_can( 'manage_options' ) ) {
-        wp_die( esc_html__( 'Δεν έχεις δικαίωμα για αυτή την ενέργεια.', 'ruined' ), 403 );
+        wp_die( esc_html__( 'Δεν έχεις δικαίωμα για αυτή την ενέργεια.', 'shma' ), 403 );
     }
 
     check_admin_referer( 'ruined_sync_catalog_menu' );
@@ -247,7 +247,7 @@ function ruined_register_catalog_menu_sync_metabox() {
 
     add_meta_box(
         'ruined-catalog-menu-sync',
-        __( 'Catalog Menu Sync', 'ruined' ),
+        __( 'Catalog Menu Sync', 'shma' ),
         'ruined_render_catalog_menu_sync_metabox',
         'nav-menus',
         'side',
@@ -259,15 +259,15 @@ function ruined_render_catalog_menu_sync_metabox() {
 
     $status = isset( $_GET['catalog_menu_sync'] ) ? sanitize_text_field( wp_unslash( $_GET['catalog_menu_sync'] ) ) : '';
     ?>
-    <p><?php esc_html_e( 'Συγχρονισμός κατηγοριών προϊόντων (parent + άμεσα children) στο menu που είναι ανατεθειμένο στο location "Catalog Menu".', 'ruined' ); ?></p>
+    <p><?php esc_html_e( 'Συγχρονισμός κατηγοριών προϊόντων (parent + άμεσα children) στο menu που είναι ανατεθειμένο στο location "Catalog Menu".', 'shma' ); ?></p>
 
     <?php if ( 'success' === $status ) : ?>
-        <p style="color:#008a20;"><?php esc_html_e( 'Ο συγχρονισμός ολοκληρώθηκε.', 'ruined' ); ?></p>
+        <p style="color:#008a20;"><?php esc_html_e( 'Ο συγχρονισμός ολοκληρώθηκε.', 'shma' ); ?></p>
     <?php elseif ( 'error' === $status ) : ?>
         <?php
         $message = isset( $_GET['catalog_menu_sync_message'] )
             ? sanitize_text_field( wp_unslash( $_GET['catalog_menu_sync_message'] ) )
-            : __( 'Παρουσιάστηκε σφάλμα.', 'ruined' );
+            : __( 'Παρουσιάστηκε σφάλμα.', 'shma' );
         ?>
         <p style="color:#b32d2e;"><?php echo esc_html( $message ); ?></p>
     <?php endif; ?>
@@ -277,7 +277,7 @@ function ruined_render_catalog_menu_sync_metabox() {
             href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=ruined_sync_catalog_menu' ), 'ruined_sync_catalog_menu' ) ); ?>"
             class="button button-primary"
         >
-            <?php esc_html_e( 'Sync κατηγοριών τώρα', 'ruined' ); ?>
+            <?php esc_html_e( 'Sync κατηγοριών τώρα', 'shma' ); ?>
         </a>
     </p>
     <?php

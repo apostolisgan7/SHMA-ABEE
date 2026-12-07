@@ -61,7 +61,7 @@ $service_boxes = get_field('service_boxes');
                                 <div class="service-box__button">
                                     <?php
                                     rv_button_arrow([
-                                        'text'          => $link['title'] ?? 'Μάθε περισσότερα',
+                                        'text'          => $link['title'] ?? __('Μάθε περισσότερα', 'shma'),
                                         'url'           => $link['url']   ?? '#',
                                         'target'        => $link['target'] ?? '_self',
                                         'variant'       => 'black',

@@ -77,7 +77,7 @@ $box_link  = $box['box_link']   ?? null;
                             <div class="service-box__button">
                                 <?php
                                 rv_button_arrow([
-                                    'text'          => $box_link['title']  ?? 'Μάθε περισσότερα',
+                                    'text'          => $box_link['title']  ?? __('Μάθε περισσότερα', 'shma'),
                                     'url'           => $box_link['url']    ?? '#',
                                     'target'        => $box_link['target'] ?? '_self',
                                     'variant'       => 'black',

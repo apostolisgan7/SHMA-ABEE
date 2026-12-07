@@ -23,8 +23,8 @@ function sigma_block_unapproved_authentication( $user ) {
         return new WP_Error(
             'sigma_account_' . $status,
             $status === 'rejected'
-                ? __( 'Η αίτηση εγγραφής σας απορρίφθηκε. Επικοινωνήστε μαζί μας για περισσότερες πληροφορίες.', 'ruined' )
-                : __( 'Ο λογαριασμός σας εκκρεμεί προς έγκριση από τη διαχείριση.', 'ruined' )
+                ? __( 'Η αίτηση εγγραφής σας απορρίφθηκε. Επικοινωνήστε μαζί μας για περισσότερες πληροφορίες.', 'shma' )
+                : __( 'Ο λογαριασμός σας εκκρεμεί προς έγκριση από τη διαχείριση.', 'shma' )
         );
     }
 
@@ -39,7 +39,7 @@ function sigma_ajax_login() {
     // 🔐 Nonce
     if ( ! check_ajax_referer( 'sigma-login', 'nonce', false ) ) {
         wp_send_json_error([
-            'html' => '<ul class="woocommerce-error"><li>' . __( 'Security error.', 'ruined' ) . '</li></ul>'
+            'html' => '<ul class="woocommerce-error"><li>' . __( 'Security error.', 'shma' ) . '</li></ul>'
         ], 403);
     }
 
@@ -53,7 +53,7 @@ function sigma_ajax_login() {
         wp_send_json_error([
             'html' => '<div class="woocommerce-error" role="alert">' .
                 sprintf(
-                    __( 'Πολλές προσπάθειες. Δοκίμασε ξανά σε %d δευτ.', 'ruined' ),
+                    __( 'Πολλές προσπάθειες. Δοκίμασε ξανά σε %d δευτ.', 'shma' ),
                     (int) $rl['retry_after']
                 ) .
                 '</div>'
@@ -63,7 +63,7 @@ function sigma_ajax_login() {
     if ( empty( $_POST['username'] ) || empty( $_POST['password'] ) ) {
         sigma_rate_limit_hit( $rl_key, 600 );
 
-        wc_add_notice( __( 'Συμπλήρωσε email και κωδικό.', 'ruined' ), 'error' );
+        wc_add_notice( __( 'Συμπλήρωσε email και κωδικό.', 'shma' ), 'error' );
         ob_start();
         wc_print_notices();
         wp_send_json_error([ 'html' => ob_get_clean() ]);
@@ -95,7 +95,7 @@ function sigma_ajax_login() {
         $credential_errors = [ 'invalid_username', 'invalid_email', 'incorrect_password' ];
         $message = array_intersect( $user->get_error_codes(), $credential_errors )
             ? sprintf(
-                __( 'Το email ή ο κωδικός που δώσατε δεν είναι σωστά. <a href="%s">Ξεχάσατε τον κωδικό σας;</a>', 'ruined' ),
+                __( 'Το email ή ο κωδικός που δώσατε δεν είναι σωστά. <a href="%s">Ξεχάσατε τον κωδικό σας;</a>', 'shma' ),
                 esc_url( wc_lostpassword_url() )
             )
             : $user->get_error_message();

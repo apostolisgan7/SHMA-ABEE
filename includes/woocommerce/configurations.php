@@ -128,11 +128,11 @@ function ruined_update_cart_qty()
 {
     // Verify nonce for security
     if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'ruined_cart_nonce')) {
-        wp_die(__('Ο έλεγχος ασφαλείας απέτυχε', 'ruined'));
+        wp_die(__('Ο έλεγχος ασφαλείας απέτυχε', 'shma'));
     }
 
     if (!isset($_POST['cart_item_key']) || (!isset($_POST['delta']) && !isset($_POST['qty']))) {
-        wp_send_json_error(__('Λείπουν απαραίτητες παράμετροι', 'ruined'));
+        wp_send_json_error(__('Λείπουν απαραίτητες παράμετροι', 'shma'));
         wp_die();
     }
 
@@ -143,14 +143,14 @@ function ruined_update_cart_qty()
     $cart = WC()->cart;
 
     if (!$cart) {
-        wp_send_json_error(__('Το καλάθι δεν βρέθηκε', 'ruined'));
+        wp_send_json_error(__('Το καλάθι δεν βρέθηκε', 'shma'));
         wp_die();
     }
 
     $key = sanitize_text_field($_POST['cart_item_key']);
 
     if (!isset($cart->cart_contents[$key])) {
-        wp_send_json_error(__('Το προϊόν δεν βρέθηκε στο καλάθι', 'ruined'));
+        wp_send_json_error(__('Το προϊόν δεν βρέθηκε στο καλάθι', 'shma'));
         wp_die();
     }
 
@@ -165,7 +165,7 @@ function ruined_update_cart_qty()
 
     // Send success response with updated cart data
     wp_send_json_success([
-        'message' => __('Το καλάθι ενημερώθηκε επιτυχώς', 'ruined'),
+        'message' => __('Το καλάθι ενημερώθηκε επιτυχώς', 'shma'),
         'new_quantity' => $new_qty,
         'cart_total' => WC()->cart->get_cart_total(),
         'cart_count' => WC()->cart->get_cart_contents_count()
@@ -440,7 +440,7 @@ function rv_raq_mini_list_html() {
             $svg = get_template_directory() . '/src/img/icons/empty-cart.svg';
             if ( file_exists( $svg ) ) echo file_get_contents( $svg );
             ?>
-            <p>Η λίστα προσφοράς σας είναι κενή.</p>
+            <p><?php esc_html_e('Η λίστα προσφοράς σας είναι κενή.', 'shma'); ?></p>
         </div>
     <?php else : ?>
         <ul class="mini-cart" data-lenis-prevent>
@@ -487,9 +487,9 @@ function rv_raq_mini_list_html() {
                         <div class="mini-cart__meta">
 
                             <div class="mini-cart__qty">
-                                <button class="qty-minus raq-qty-btn" data-key="<?php echo esc_attr( $key ); ?>" aria-label="Μείωση">−</button>
+                                <button class="qty-minus raq-qty-btn" data-key="<?php echo esc_attr( $key ); ?>" aria-label="<?php esc_attr_e('Μείωση', 'shma'); ?>">−</button>
                                 <span class="qty-value"><?php echo esc_html( $qty ); ?></span>
-                                <button class="qty-plus raq-qty-btn" data-key="<?php echo esc_attr( $key ); ?>" aria-label="Αύξηση">+</button>
+                                <button class="qty-plus raq-qty-btn" data-key="<?php echo esc_attr( $key ); ?>" aria-label="<?php esc_attr_e('Αύξηση', 'shma'); ?>">+</button>
                             </div>
                         </div>
                     </div>
@@ -497,14 +497,14 @@ function rv_raq_mini_list_html() {
                             data-remove-item="<?php echo esc_attr( $key ); ?>"
                             data-product_id="<?php echo esc_attr( $product_id ); ?>"
                             data-wp_nonce="<?php echo esc_attr( $nonce ); ?>"
-                            aria-label="Αφαίρεση">✕</button>
+                            aria-label="<?php esc_attr_e('Αφαίρεση', 'shma'); ?>">✕</button>
                 </li>
             <?php endforeach; ?>
         </ul>
 
         <div class="mini-cart__footer">
             <a href="<?php echo esc_url( $raq->get_raq_page_url() ); ?>" class="button button--checkout">
-                Προβολή Λίστας Προσφοράς
+                <?php esc_html_e('Προβολή Λίστας Προσφοράς', 'shma'); ?>
             </a>
         </div>
     <?php endif;
@@ -615,7 +615,7 @@ function rv_render_offer_note_field() { ?>
                 class="rv-offer-note-toggle"
                 @click="open = !open"
                 :aria-expanded="open.toString()">
-            <span>Σχόλια Προσφοράς</span>
+            <span><?php esc_html_e('Σχόλια Προσφοράς', 'shma'); ?></span>
             <div class="rv-accordion-arrow">
                 <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M0.911796 5.62592L5.62484 0.911926L10.3379 5.62592" stroke="black" stroke-width="1.82386"
@@ -624,7 +624,7 @@ function rv_render_offer_note_field() { ?>
             </div>
         </button>
         <div x-show="open" x-collapse>
-            <textarea name="rv_offer_note" rows="4" placeholder="Γράψτε σχόλιο για την προσφορά"></textarea>
+            <textarea name="rv_offer_note" rows="4" placeholder="<?php esc_attr_e('Γράψτε σχόλιο για την προσφορά', 'shma'); ?>"></textarea>
         </div>
     </div>
 <?php }
@@ -672,13 +672,13 @@ add_filter('woocommerce_get_item_data', function ($item_data, $cart_item) {
 add_filter('woocommerce_get_availability', function ($availability, $product) {
     switch ($product->get_stock_status()) {
         case 'instock':
-            $availability['availability'] = __('Διαθέσιμο', 'ruined');
+            $availability['availability'] = __('Διαθέσιμο', 'shma');
             break;
         case 'outofstock':
-            $availability['availability'] = __('Μη διαθέσιμο', 'ruined');
+            $availability['availability'] = __('Μη διαθέσιμο', 'shma');
             break;
         case 'onbackorder':
-            $availability['availability'] = __('Κατόπιν παραγγελίας', 'ruined');
+            $availability['availability'] = __('Κατόπιν παραγγελίας', 'shma');
             break;
     }
     return $availability;
@@ -688,13 +688,13 @@ add_filter('woocommerce_get_availability', function ($availability, $product) {
 // Αφαιρούμε επίσης το "Default sorting" (menu_order) και προσθέτουμε αλφαβητική ταξινόμηση (title).
 add_filter('woocommerce_catalog_orderby', function ($options) {
     unset($options['price'], $options['price-desc'], $options['rating'], $options['menu_order']);
-    $options['title'] = 'Ανά αλφαβητική σειρά';
+    $options['title'] = __('Ανά αλφαβητική σειρά', 'shma');
     return $options;
 }, 20);
 
 add_filter('woocommerce_default_catalog_orderby_options', function ($options) {
     unset($options['price'], $options['price-desc'], $options['rating'], $options['menu_order']);
-    $options['title'] = 'Ανά αλφαβητική σειρά';
+    $options['title'] = __('Ανά αλφαβητική σειρά', 'shma');
     return $options;
 }, 999);
 
@@ -761,9 +761,9 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             var labels = {
-                popularity: 'Δημοφιλή',
-                date: 'Ανά ημερομηνία',
-                title: 'Ανά αλφαβητική σειρά'
+                popularity: '__L_popularity__',
+                date: '__L_date__',
+                title: '__L_title__'
             };
 
             dropdown.innerHTML = '';
@@ -799,6 +799,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 JS;
+    $script = strtr($script, [
+        "'__L_popularity__'" => wp_json_encode(__('Δημοφιλή', 'shma')),
+        "'__L_date__'"       => wp_json_encode(__('Ανά ημερομηνία', 'shma')),
+        "'__L_title__'"      => wp_json_encode(__('Ανά αλφαβητική σειρά', 'shma')),
+    ]);
     echo '<script>' . $script . '</script>';
 }, 999);
 
@@ -808,9 +813,9 @@ JS;
 add_action('product_cat_add_form_fields', function () {
     ?>
     <div class="form-field">
-        <label for="rv_cat_order"><?php esc_html_e('Σειρά Εμφάνισης στο Shop', 'ruined'); ?></label>
+        <label for="rv_cat_order"><?php esc_html_e('Σειρά Εμφάνισης στο Shop', 'shma'); ?></label>
         <input type="number" name="rv_cat_order" id="rv_cat_order" value="0" step="1">
-        <p class="description"><?php esc_html_e('Μικρότερος αριθμός εμφανίζεται πρώτα στη σελίδα Shop (προεπιλεγμένη ταξινόμηση).', 'ruined'); ?></p>
+        <p class="description"><?php esc_html_e('Μικρότερος αριθμός εμφανίζεται πρώτα στη σελίδα Shop (προεπιλεγμένη ταξινόμηση).', 'shma'); ?></p>
     </div>
     <?php
 });
@@ -819,10 +824,10 @@ add_action('product_cat_edit_form_fields', function ($term) {
     $order = get_term_meta($term->term_id, 'rv_cat_order', true);
     ?>
     <tr class="form-field">
-        <th scope="row"><label for="rv_cat_order"><?php esc_html_e('Σειρά Εμφάνισης στο Shop', 'ruined'); ?></label></th>
+        <th scope="row"><label for="rv_cat_order"><?php esc_html_e('Σειρά Εμφάνισης στο Shop', 'shma'); ?></label></th>
         <td>
             <input type="number" name="rv_cat_order" id="rv_cat_order" value="<?php echo esc_attr($order !== '' ? $order : 0); ?>" step="1">
-            <p class="description"><?php esc_html_e('Μικρότερος αριθμός εμφανίζεται πρώτα στη σελίδα Shop (προεπιλεγμένη ταξινόμηση).', 'ruined'); ?></p>
+            <p class="description"><?php esc_html_e('Μικρότερος αριθμός εμφανίζεται πρώτα στη σελίδα Shop (προεπιλεγμένη ταξινόμηση).', 'shma'); ?></p>
         </td>
     </tr>
     <?php
@@ -1046,5 +1051,5 @@ add_filter('wp_get_nav_menu_items', function ($items) {
 
 // Availability note under the quote request list.
 add_action( 'ywraq_after_list_table', function () {
-    echo '<p class="rv-availability-note" style="margin:12px 0;font-size:12px;opacity:.7">* Η διαθεσιμότητα του προϊόντος ελέγχεται και επιβεβαιώνεται από την εταιρεία μας, μετά την υποβολή αιτήματος προσφοράς.</p>';
+    echo '<p class="rv-availability-note" style="margin:12px 0;font-size:12px;opacity:.7">' . esc_html__('* Η διαθεσιμότητα του προϊόντος ελέγχεται και επιβεβαιώνεται από την εταιρεία μας, μετά την υποβολή αιτήματος προσφοράς.', 'shma') . '</p>';
 } );

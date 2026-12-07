@@ -61,7 +61,7 @@ $has_desc = !empty($description);
 
 // The description is rendered inside the tech tab, so it alone is enough to show it.
 $has_tech = $has_attributes || $has_left || $has_desc;
-$tech_tab_label = ($has_attributes || $has_left) ? 'Τεχνικά Χαρακτηριστικά' : 'Πληροφορίες Προϊόντος';
+$tech_tab_label = ($has_attributes || $has_left) ? __('Τεχνικά Χαρακτηριστικά', 'shma') : __('Πληροφορίες Προϊόντος', 'shma');
 
 
 /* --------------------------------
@@ -133,7 +133,7 @@ $default_tab = $has_tech ? 'tech' : 'projects';
 
         <?php if ($has_projects): ?>
             <button @click="tab='projects'; $dispatch('rv-tab-changed')" :class="{active: tab==='projects'}">
-                Φωτογραφίες Έργου
+                <?php esc_html_e('Φωτογραφίες Έργου', 'shma'); ?>
             </button>
         <?php endif; ?>
 
@@ -147,7 +147,7 @@ $default_tab = $has_tech ? 'tech' : 'projects';
                 <div class="rv-tech-left">
                     <?php if ($has_manuals): ?>
                         <div class="rv-manuals">
-                            <h3>Τεχνικά Έγγραφα</h3>
+                            <h3><?php esc_html_e('Τεχνικά Έγγραφα', 'shma'); ?></h3>
 
                             <?php foreach ($manuals as $row):
 
@@ -173,7 +173,7 @@ $default_tab = $has_tech ? 'tech' : 'projects';
                                         </div>
 
                                         <div class="rv-manual-meta">
-                                            <strong><?php echo esc_html__( 'Λήψη', 'ruined' ) . ' ' . esc_html($title); ?></strong>
+                                            <strong><?php echo esc_html__( 'Λήψη', 'shma' ) . ' ' . esc_html($title); ?></strong>
                                         </div>
 
                                     </div>
@@ -195,7 +195,7 @@ $default_tab = $has_tech ? 'tech' : 'projects';
 
                     <?php if ($has_diagram) : ?>
                         <div class="rv-tech-diagram">
-                            <h3>Σχεδιάγραμμα Προϊόντος</h3>
+                            <h3><?php esc_html_e('Σχεδιάγραμμα Προϊόντος', 'shma'); ?></h3>
                             <a href="<?php echo esc_url($diagram['url']); ?>"
                                data-fancybox="product-diagram"
                                class="rv-diagram-link">
@@ -214,7 +214,7 @@ $default_tab = $has_tech ? 'tech' : 'projects';
                         $raw_desc = get_post_field('post_content', get_the_ID());
                     ?>
                         <div class="rv-description-block">
-                            <h3>Πληροφορίες Προϊόντος</h3>
+                            <h3><?php esc_html_e('Πληροφορίες Προϊόντος', 'shma'); ?></h3>
                             <div class="rv-description-inner">
                                 <?php echo wpautop(wp_kses_post($raw_desc)); ?>
                             </div>
@@ -228,7 +228,7 @@ $default_tab = $has_tech ? 'tech' : 'projects';
                         if (!empty($attributes)) :
                             ?>
 
-                            <h3>Τεχνικά Χαρακτηριστικά</h3>
+                            <h3><?php esc_html_e('Τεχνικά Χαρακτηριστικά', 'shma'); ?></h3>
 
                             <div class="rv-tech-table">
 

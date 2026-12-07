@@ -36,7 +36,7 @@ if (!empty($block['align'])) $classes .= ' align' . $block['align'];
                     $btn_target = $button_link['target'] ?? '_self';
 
                     rv_button_arrow([
-                        'text' => $btn_title ?: __('Όλες οι υπηρεσίες μας', 'ruined'),
+                        'text' => $btn_title ?: __('Όλες οι υπηρεσίες μας', 'shma'),
                         'url' => $btn_url,
                         'target' => $btn_target,
                         'variant' => 'black',

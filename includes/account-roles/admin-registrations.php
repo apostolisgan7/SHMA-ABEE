@@ -88,7 +88,7 @@ function sigma_send_approval_email( $user ) {
         ?: get_user_meta( $user->ID, 'customer_name', true )
         ?: $user->display_name;
 
-    $subject = sprintf( __( 'Ο λογαριασμός σας εγκρίθηκε — %s', 'ruined' ), $site_name );
+    $subject = sprintf( __( 'Ο λογαριασμός σας εγκρίθηκε — %s', 'shma' ), $site_name );
 
     $msg  = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;">';
     $msg .= '<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:32px 0;">';

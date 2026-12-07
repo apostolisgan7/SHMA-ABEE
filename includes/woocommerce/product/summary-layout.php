@@ -49,7 +49,7 @@ $default_open = $is_variable ? 'tech' : ($has_simple_attributes ? 'tech' : ($sam
             <!-- Simple products: always open, not collapsible -->
             <div class="rv-accordion-item rv-accordion-item--static">
                 <div class="rv-accordion-header">
-                    <span>Συνδυάζεται με</span>
+                    <span><?php esc_html_e('Συνδυάζεται με', 'shma'); ?></span>
                     <div class="rv-accordion-arrow">
                         <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.911796 5.62592L5.62484 0.911926L10.3379 5.62592" stroke="black"
@@ -66,7 +66,7 @@ $default_open = $is_variable ? 'tech' : ($has_simple_attributes ? 'tech' : ($sam
             <div class="rv-accordion-item">
                 <button @click="open = open === 'related' ? null : 'related'"
                         :aria-expanded="open === 'related'">
-                    <span>Συνδυάζεται με</span>
+                    <span><?php esc_html_e('Συνδυάζεται με', 'shma'); ?></span>
                     <div class="rv-accordion-arrow">
                         <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.911796 5.62592L5.62484 0.911926L10.3379 5.62592" stroke="black"
@@ -87,7 +87,7 @@ $default_open = $is_variable ? 'tech' : ($has_simple_attributes ? 'tech' : ($sam
     <?php if ($has_variations) : ?>
         <div class="rv-accordion-item rv-accordion-item--static">
             <div class="rv-accordion-header">
-                <span>Τεχνικά Χαρακτηριστικά</span>
+                <span><?php esc_html_e('Τεχνικά Χαρακτηριστικά', 'shma'); ?></span>
                 <div class="rv-accordion-arrow">
                     <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M0.911796 5.62592L5.62484 0.911926L10.3379 5.62592" stroke="black"
@@ -103,7 +103,7 @@ $default_open = $is_variable ? 'tech' : ($has_simple_attributes ? 'tech' : ($sam
     <?php elseif ($has_simple_attributes) : ?>
         <div class="rv-accordion-item rv-accordion-item--static">
             <div class="rv-accordion-header">
-                <span>Τεχνικά Χαρακτηριστικά</span>
+                <span><?php esc_html_e('Τεχνικά Χαρακτηριστικά', 'shma'); ?></span>
                 <div class="rv-accordion-arrow">
                     <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M0.911796 5.62592L5.62484 0.911926L10.3379 5.62592" stroke="black"
@@ -139,5 +139,5 @@ $default_open = $is_variable ? 'tech' : ($has_simple_attributes ? 'tech' : ($sam
         <?php woocommerce_template_single_add_to_cart(); ?>
     <?php endif; ?>
 
-    <p class="rv-availability-note" style="margin:12px 0 24px;font-size:12px;line-height:1.3;opacity:.7">* Η διαθεσιμότητα του προϊόντος ελέγχεται και επιβεβαιώνεται από την εταιρεία μας, μετά την υποβολή αιτήματος προσφοράς.</p>
+    <p class="rv-availability-note" style="margin:12px 0 24px;font-size:12px;line-height:1.3;opacity:.7"><?php esc_html_e('* Η διαθεσιμότητα του προϊόντος ελέγχεται και επιβεβαιώνεται από την εταιρεία μας, μετά την υποβολή αιτήματος προσφοράς.', 'shma'); ?></p>
 </div>

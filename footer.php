@@ -4,17 +4,17 @@
     <div class="container">
         <div class="footer-upper">
             <div class="footer-cta">
-                <h2 class="footer-title" data-animate="title-reveal"><?php echo wp_kses_post( __( 'Κατεύθυνσή μας: <br>Η Οδική Ασφάλεια', 'ruined' ) ); ?></h2>
+                <h2 class="footer-title" data-animate="title-reveal"><?php echo wp_kses_post( __( 'Κατεύθυνσή μας: <br>Η Οδική Ασφάλεια', 'shma' ) ); ?></h2>
             </div>
             <div class="footer-newsletter" data-animate="fade-up" data-animate-delay="0.2">
-                <span class="subtitle">• <?php esc_html_e( 'Εγγραφή στο newsletter', 'ruined' ); ?></span>
+                <span class="subtitle">• <?php esc_html_e( 'Εγγραφή στο newsletter', 'shma' ); ?></span>
                 <div class="newsletter-wrapper">
                     <form class="newsletter-form">
-                        <input type="email" placeholder="<?php esc_attr_e( 'Εισάγετε το email σας', 'ruined' ); ?>" required>
-                        <button type="submit"><?php esc_html_e( 'Εγγραφή', 'ruined' ); ?></button>
+                        <input type="email" placeholder="<?php esc_attr_e( 'Εισάγετε το email σας', 'shma' ); ?>" required>
+                        <button type="submit"><?php esc_html_e( 'Εγγραφή', 'shma' ); ?></button>
                     </form>
                 </div>
-                <p class="copyright-top">Copyright © <?php echo date('Y'); ?> ΣΗΜΑ Α.Β.Ε.Ε. - <?php esc_html_e( 'Με Επιφύλαξη Παντός Δικαιώματος', 'ruined' ); ?></p>
+                <p class="copyright-top">Copyright © <?php echo date('Y'); ?> ΣΗΜΑ Α.Β.Ε.Ε. - <?php esc_html_e( 'Με Επιφύλαξη Παντός Δικαιώματος', 'shma' ); ?></p>
             </div>
         </div>
 
@@ -31,7 +31,7 @@
                     $footer_social_items   = wp_get_nav_menu_items($footer_social_menu_id);
                     if ($footer_social_items) : ?>
                         <div class="footer-social">
-                            <p class="footer-social-title"><?php esc_html_e('Ακολουθήστε μας', 'ruined'); ?></p>
+                            <p class="footer-social-title"><?php esc_html_e('Ακολουθήστε μας', 'shma'); ?></p>
                             <div class="footer-social-icons">
                                 <?php foreach ($footer_social_items as $social_item) :
                                     $icon = shma_get_social_icon($social_item->url);
@@ -70,7 +70,7 @@
 
         <div class="footer-bottom" data-animate="fade-in" data-animate-delay="0.25" data-animate-start="top bottom">
             <div class="footer-copyright">
-                Copyright © <?php echo date('Y'); ?> ΣΗΜΑ Α.Β.Ε.Ε. - <?php esc_html_e( 'Με Επιφύλαξη Παντός Δικαιώματος', 'ruined' ); ?>
+                Copyright © <?php echo date('Y'); ?> ΣΗΜΑ Α.Β.Ε.Ε. - <?php esc_html_e( 'Με Επιφύλαξη Παντός Δικαιώματος', 'shma' ); ?>
             </div>
 
             <div class="footer-partners">
@@ -80,7 +80,7 @@
                 </a>
             </div>
 
-            <button id="back-to-top" class="rv-back-to-top" aria-label="<?php esc_attr_e('Επιστροφή στην κορυφή', 'ruined'); ?>">
+            <button id="back-to-top" class="rv-back-to-top" aria-label="<?php esc_attr_e('Επιστροφή στην κορυφή', 'shma'); ?>">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M18 15l-6-6-6 6"/>
                 </svg>

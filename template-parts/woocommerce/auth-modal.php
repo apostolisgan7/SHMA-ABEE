@@ -10,16 +10,16 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div id="sigma-auth-overlay" class="sigma-auth-overlay" aria-hidden="true" role="dialog" aria-modal="true"
-     aria-label="<?php esc_attr_e('Αναδυόμενο παράθυρο σύνδεσης', 'ruined'); ?>">
+     aria-label="<?php esc_attr_e('Αναδυόμενο παράθυρο σύνδεσης', 'shma'); ?>">
     <div class="sigma-auth-backdrop js-auth-close" tabindex="-1"
-         aria-label="<?php esc_attr_e('Κλείσιμο', 'ruined'); ?>"></div>
+         aria-label="<?php esc_attr_e('Κλείσιμο', 'shma'); ?>"></div>
 
     <div id="sigma-auth-modal" class="sigma-auth-modal" data-auth-mode="login" data-auth-role="individual"
          role="document">
 
         <!-- Close -->
         <button type="button" class="sigma-auth-close js-auth-close"
-                aria-label="<?php esc_attr_e('Κλείσιμο', 'ruined'); ?>"
+                aria-label="<?php esc_attr_e('Κλείσιμο', 'shma'); ?>"
                 aria-controls="sigma-auth-modal">
             <span aria-hidden="true">✕</span>
         </button>
@@ -34,14 +34,14 @@ if (!defined('ABSPATH')) {
             </div>
 
             <h2 class="sigma-auth-title sigma-auth-title--login">
-                <?php _e('Σύνδεση Λογαριασμού', 'ruined'); ?>
+                <?php _e('Σύνδεση Λογαριασμού', 'shma'); ?>
             </h2>
             <h2 class="sigma-auth-title sigma-auth-title--signup">
-                <?php _e('Δημιουργία Λογαριασμού', 'ruined'); ?>
+                <?php _e('Δημιουργία Λογαριασμού', 'shma'); ?>
             </h2>
 
             <p class="sigma-auth-subtitle sigma-auth-subtitle--login">
-                <?php _e('Συνδεθείτε με το email και τον κωδικό σας για να έχετε πρόσβαση στον λογαριασμό σας.', 'ruined'); ?>
+                <?php _e('Συνδεθείτε με το email και τον κωδικό σας για να έχετε πρόσβαση στον λογαριασμό σας.', 'shma'); ?>
             </p>
 
         </div>
@@ -49,7 +49,7 @@ if (!defined('ABSPATH')) {
         <!-- Role tabs -->
         <div class="sigma-auth-roles">
             <div class="sigma-auth-roles-inner" role="tablist"
-                 aria-label="<?php esc_attr_e('Επιλογή τύπου λογαριασμού', 'ruined'); ?>">
+                 aria-label="<?php esc_attr_e('Επιλογή τύπου λογαριασμού', 'shma'); ?>">
                 <div class="sigma-auth-roles-pill" role="presentation"></div>
                 <button type="button"
                         class="sigma-auth-role-btn is-active"
@@ -59,7 +59,7 @@ if (!defined('ABSPATH')) {
                         aria-selected="false"
                         tabindex="-1"
                         aria-controls="panel-municipality">
-                    <?php _e('Φορείς Δημοσίου', 'ruined'); ?>
+                    <?php _e('Φορείς Δημοσίου', 'shma'); ?>
                 </button>
                 <button type="button"
                         class="sigma-auth-role-btn"
@@ -68,7 +68,7 @@ if (!defined('ABSPATH')) {
                         id="tab-individual"
                         aria-selected="true"
                         aria-controls="panel-individual">
-                    <?php _e('Κατασκευαστικός Κλάδος', 'ruined'); ?>
+                    <?php _e('Κατασκευαστικός Κλάδος', 'shma'); ?>
                 </button>
                 <button type="button"
                         class="sigma-auth-role-btn"
@@ -78,7 +78,7 @@ if (!defined('ABSPATH')) {
                         aria-selected="false"
                         tabindex="-1"
                         aria-controls="panel-company">
-                    <?php _e('Εταιρείες', 'ruined'); ?>
+                    <?php _e('Εταιρείες', 'shma'); ?>
                 </button>
 
             </div>
@@ -130,16 +130,16 @@ if (!defined('ABSPATH')) {
             <div class="sigma-auth-footer-left">
                 <a class="sigma-auth-toggle js-auth-toggle">
                     <span class="sigma-auth-toggle-login">
-                        <?php _e('Δημιουργία Λογαριασμού', 'ruined'); ?>
+                        <?php _e('Δημιουργία Λογαριασμού', 'shma'); ?>
                     </span>
                     <span class="sigma-auth-toggle-signup">
-                        <?php _e('Έχετε ήδη λογαριασμό; Σύνδεση', 'ruined'); ?>
+                        <?php _e('Έχετε ήδη λογαριασμό; Σύνδεση', 'shma'); ?>
                     </span>
                 </a>
 
                 <a class="sigma-auth-forgot js-auth-forgot"
                    href="<?php echo esc_url(wp_lostpassword_url()); ?>">
-                    <?php _e('Ξεχάσατε τον κωδικό σας;', 'ruined'); ?>
+                    <?php _e('Ξεχάσατε τον κωδικό σας;', 'shma'); ?>
                 </a>
 
             </div>

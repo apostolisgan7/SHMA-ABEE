@@ -64,7 +64,7 @@ add_filter( 'woocommerce_registration_errors', function ( $errors ) {
 
         $errors->add(
                 'phone_required',
-                __( 'Το τηλέφωνο είναι υποχρεωτικό.', 'ruined' )
+                __( 'Το τηλέφωνο είναι υποχρεωτικό.', 'shma' )
         );
 
     } else {
@@ -75,7 +75,7 @@ add_filter( 'woocommerce_registration_errors', function ( $errors ) {
         if ( strlen( $phone ) !== 10 ) {
             $errors->add(
                     'phone_format',
-                    __( 'Το τηλέφωνο πρέπει να έχει 10 ψηφία.', 'ruined' )
+                    __( 'Το τηλέφωνο πρέπει να έχει 10 ψηφία.', 'shma' )
             );
         }
     }
@@ -85,7 +85,7 @@ add_filter( 'woocommerce_registration_errors', function ( $errors ) {
     if ( empty( $_POST['first_name'] ) || empty( $_POST['last_name'] ) ) {
         $errors->add(
                 'name_required',
-                __( 'Το όνομα και το επώνυμο είναι υποχρεωτικά.', 'ruined' )
+                __( 'Το όνομα και το επώνυμο είναι υποχρεωτικά.', 'shma' )
         );
     }
 
@@ -96,14 +96,14 @@ add_filter( 'woocommerce_registration_errors', function ( $errors ) {
         if ( $type === 'company' && empty( $_POST['company_name'] ) ) {
             $errors->add(
                     'company_required',
-                    __( 'Η επωνυμία εταιρείας είναι υποχρεωτική.', 'ruined' )
+                    __( 'Η επωνυμία εταιρείας είναι υποχρεωτική.', 'shma' )
             );
         }
 
         if ( $type === 'municipality' && empty( $_POST['municipality_name'] ) ) {
             $errors->add(
                     'municipality_required',
-                    __( 'Το όνομα δήμου είναι υποχρεωτικό.', 'ruined' )
+                    __( 'Το όνομα δήμου είναι υποχρεωτικό.', 'shma' )
             );
         }
 
@@ -111,7 +111,7 @@ add_filter( 'woocommerce_registration_errors', function ( $errors ) {
         if ( empty( $_POST['vat'] ) ) {
             $errors->add(
                     'vat_required',
-                    __( 'Το ΑΦΜ είναι υποχρεωτικό.', 'ruined' )
+                    __( 'Το ΑΦΜ είναι υποχρεωτικό.', 'shma' )
             );
         } else {
 
@@ -121,7 +121,7 @@ add_filter( 'woocommerce_registration_errors', function ( $errors ) {
             if ( strlen( $vat ) !== 9 ) {
                 $errors->add(
                         'vat_format',
-                        __( 'Το ελληνικό ΑΦΜ πρέπει να έχει 9 ψηφία.', 'ruined' )
+                        __( 'Το ελληνικό ΑΦΜ πρέπει να έχει 9 ψηφία.', 'shma' )
                 );
             } else {
 
@@ -129,7 +129,7 @@ add_filter( 'woocommerce_registration_errors', function ( $errors ) {
                 if ( ! sigma_validate_vat_vies( 'EL', $vat ) ) {
                     $errors->add(
                             'vat_invalid',
-                            __( 'Το ΑΦΜ δεν είναι έγκυρο στο VIES.', 'ruined' )
+                            __( 'Το ΑΦΜ δεν είναι έγκυρο στο VIES.', 'shma' )
                     );
                 }
             }

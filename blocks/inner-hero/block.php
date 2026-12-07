@@ -92,7 +92,7 @@ if ($video_url) {
                     $button_variant = (strtolower($hero_color) === 'light') ? 'white' : 'black';
 
                     rv_button_arrow([
-                            'text'          => $button['title'] ?? 'Επικοινωνήστε μαζί μας',
+                            'text'          => $button['title'] ?? __('Επικοινωνήστε μαζί μας', 'shma'),
                             'url'           => $button['url'] ?? '#',
                             'target'        => $button['target'] ?? '_self',
                             'variant'       => $button_variant, // Χρήση σωστού variant για τη συνάρτηση
@@ -114,7 +114,7 @@ if ($video_url) {
                         <div class="hero-box__content">
                             <h3 class="hero-box__title"><?= esc_html($box['title']); ?></h3>
                             <div class="hero-box__link">
-                                <?= esc_html($box['link']['title'] ?: 'Διάβασε περισσότερα'); ?>
+                                <?= esc_html($box['link']['title'] ?: __('Διάβασε περισσότερα', 'shma')); ?>
                                 <span class="hero-box__icon">
                                     <svg width="7" height="9" viewBox="0 0 7 9"><path d="M0.977505 0.977581L5.12476 4.48757L0.977504 7.99756" stroke="white" stroke-width="1.95503" stroke-linecap="round" fill="transparent" /></svg>
                                 </span>

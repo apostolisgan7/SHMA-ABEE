@@ -37,7 +37,7 @@ function sigma_auth_register_form() {
                autocomplete="email"
                placeholder=" "
                required>
-        <label for="reg_email<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Email', 'ruined' ); ?></label>
+        <label for="reg_email<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Email', 'shma' ); ?></label>
     </p>
 
     <!-- ================= PASSWORD ================= -->
@@ -49,11 +49,11 @@ function sigma_auth_register_form() {
                autocomplete="new-password"
                placeholder=" "
                required />
-        <label for="register_password<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Κωδικός Πρόσβασης', 'ruined' ); ?> </label>
+        <label for="register_password<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Κωδικός Πρόσβασης', 'shma' ); ?> </label>
 
         <button type="button"
                 class="floating-field__toggle js-password-toggle"
-                aria-label="<?php esc_attr_e( 'Εμφάνιση κωδικού', 'ruined' ); ?>">
+                aria-label="<?php esc_attr_e( 'Εμφάνιση κωδικού', 'shma' ); ?>">
 
             <!-- OPEN eye -->
             <span class="icon-eye icon-eye--open">
@@ -99,7 +99,7 @@ function sigma_auth_register_form() {
                    id="first_name<?php echo esc_attr($form_suffix); ?>"
                    placeholder=" "
                    required>
-            <label for="first_name<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Όνομα', 'ruined' ); ?></label>
+            <label for="first_name<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Όνομα', 'shma' ); ?></label>
         </p>
 
         <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide floating-field">
@@ -109,7 +109,7 @@ function sigma_auth_register_form() {
                    id="last_name<?php echo esc_attr($form_suffix); ?>"
                    placeholder=" "
                    required>
-            <label for="last_name<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Επώνυμο', 'ruined' ); ?></label>
+            <label for="last_name<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Επώνυμο', 'shma' ); ?></label>
         </p>
     </div>
 
@@ -121,7 +121,7 @@ function sigma_auth_register_form() {
                name="company_name"
                id="company_name<?php echo esc_attr($form_suffix); ?>"
                placeholder=" ">
-        <label for="company_name<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Επωνυμία Εταιρείας', 'ruined' ); ?></label>
+        <label for="company_name<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Επωνυμία Εταιρείας', 'shma' ); ?></label>
     </p>
 
     <!-- ================= ΔΗΜΟΣ ================= -->
@@ -132,7 +132,7 @@ function sigma_auth_register_form() {
                name="municipality_name"
                id="municipality_name<?php echo esc_attr($form_suffix); ?>"
                placeholder=" ">
-        <label for="municipality_name<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Επωνυμία Φορέα', 'ruined' ); ?></label>
+        <label for="municipality_name<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Επωνυμία Φορέα', 'shma' ); ?></label>
     </p>
 
     <!-- ================= ΤΗΛΕΦΩΝΟ (ΟΛΟΙ) ================= -->
@@ -143,7 +143,7 @@ function sigma_auth_register_form() {
                id="phone<?php echo esc_attr($form_suffix); ?>"
                placeholder=" "
                required>
-        <label for="phone<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Τηλέφωνο', 'ruined' ); ?></label>
+        <label for="phone<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Τηλέφωνο', 'shma' ); ?></label>
     </p>
 
     <!-- ================= ΑΦΜ (ΕΤΑΙΡΕΙΑ / ΔΗΜΟΣ) ================= -->
@@ -154,7 +154,7 @@ function sigma_auth_register_form() {
                name="vat"
                id="vat<?php echo esc_attr($form_suffix); ?>"
                placeholder=" ">
-        <label for="vat<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'ΑΦΜ', 'ruined' ); ?></label>
+        <label for="vat<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'ΑΦΜ', 'shma' ); ?></label>
     </p>
 
     <?php do_action( 'woocommerce_register_form' ); ?>
@@ -167,7 +167,7 @@ function sigma_auth_register_form() {
                    id="newsletter_optin<?php echo esc_attr($form_suffix); ?>"
                    value="1">
             <span class="sigma-auth-checkbox__box" aria-hidden="true"></span>
-            <span class="sigma-auth-checkbox__text"><?php esc_html_e( 'Επιθυμώ να εγγραφώ στο newsletter', 'ruined' ); ?></span>
+            <span class="sigma-auth-checkbox__text"><?php esc_html_e( 'Επιθυμώ να εγγραφώ στο newsletter', 'shma' ); ?></span>
         </label>
 
         <label class="sigma-auth-checkbox">
@@ -177,7 +177,7 @@ function sigma_auth_register_form() {
                    value="1"
                    required>
             <span class="sigma-auth-checkbox__box" aria-hidden="true"></span>
-            <span class="sigma-auth-checkbox__text"><?php esc_html_e( 'Αποδέχομαι τους όρους χρήσης', 'ruined' ); ?></span>
+            <span class="sigma-auth-checkbox__text"><?php esc_html_e( 'Αποδέχομαι τους όρους χρήσης', 'shma' ); ?></span>
         </label>
     </div>
 
@@ -186,7 +186,7 @@ function sigma_auth_register_form() {
     <p class="woocommerce-form-row form-row submit_btn_row">
         <?php
         rv_button_arrow( [
-                'text'    => __( 'Ολοκλήρωση Εγγραφής', 'ruined' ),
+                'text'    => __( 'Ολοκλήρωση Εγγραφής', 'shma' ),
                 'variant' => 'black',
                 'class'   => 'sigma-auth-submit sigma-auth-submit--register',
         ] );

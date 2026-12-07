@@ -11,8 +11,8 @@ function sigma_auth_login_form() {
       aria-labelledby="login-form-title"
       aria-describedby="login-form-description">
 
-		<h2 id="login-form-title" class="screen-reader-text"><?php esc_html_e( 'Σύνδεση', 'ruined' ); ?></h2>
-		<p id="login-form-description" class="screen-reader-text"><?php esc_html_e( 'Συμπληρώστε τα στοιχεία σύνδεσης', 'ruined' ); ?></p>
+		<h2 id="login-form-title" class="screen-reader-text"><?php esc_html_e( 'Σύνδεση', 'shma' ); ?></h2>
+		<p id="login-form-description" class="screen-reader-text"><?php esc_html_e( 'Συμπληρώστε τα στοιχεία σύνδεσης', 'shma' ); ?></p>
 
 		<?php do_action( 'woocommerce_login_form_start' ); ?>
 
@@ -33,11 +33,11 @@ function sigma_auth_login_form() {
 			       aria-invalid="false"
 			       aria-describedby="username-description"
 			       data-rule-email="true"
-			       data-msg-email="<?php esc_attr_e( 'Παρακαλώ εισάγετε μια έγκυρη διεύθυνση email.', 'ruined' ); ?>"
-			       data-rule-required="<?php esc_attr_e( 'Το πεδίο email απαιτείται.', 'ruined' ); ?>" />
-			    <span id="username-description" class="screen-reader-text"><?php esc_html_e( 'Παρακαλώ εισάγετε τη διεύθυνση email σας', 'ruined' ); ?></span>
+			       data-msg-email="<?php esc_attr_e( 'Παρακαλώ εισάγετε μια έγκυρη διεύθυνση email.', 'shma' ); ?>"
+			       data-rule-required="<?php esc_attr_e( 'Το πεδίο email απαιτείται.', 'shma' ); ?>" />
+			    <span id="username-description" class="screen-reader-text"><?php esc_html_e( 'Παρακαλώ εισάγετε τη διεύθυνση email σας', 'shma' ); ?></span>
 			<label for="username">
-				<?php esc_html_e( 'Λογαριασμός Email', 'ruined' ); ?>
+				<?php esc_html_e( 'Λογαριασμός Email', 'shma' ); ?>
 			</label>
 		</p>
 
@@ -53,15 +53,15 @@ function sigma_auth_login_form() {
 			       aria-required="true"
 			       aria-invalid="false"
 			       aria-describedby="password-description"
-			       data-rule-required="<?php esc_attr_e( 'Το πεδίο κωδικού απαιτείται.', 'ruined' ); ?>" />
-			    <span id="password-description" class="screen-reader-text"><?php esc_html_e( 'Παρακαλώ εισάγετε τον κωδικό σας', 'ruined' ); ?></span>
+			       data-rule-required="<?php esc_attr_e( 'Το πεδίο κωδικού απαιτείται.', 'shma' ); ?>" />
+			    <span id="password-description" class="screen-reader-text"><?php esc_html_e( 'Παρακαλώ εισάγετε τον κωδικό σας', 'shma' ); ?></span>
             <label for="login_password">
-				<?php esc_html_e( 'Κωδικός Πρόσβασης', 'ruined' ); ?>
+				<?php esc_html_e( 'Κωδικός Πρόσβασης', 'shma' ); ?>
 			</label>
 
 			<button type="button"
 			        class="floating-field__toggle js-password-toggle"
-			        aria-label="<?php esc_attr_e( 'Εμφάνιση κωδικού', 'ruined' ); ?>"
+			        aria-label="<?php esc_attr_e( 'Εμφάνιση κωδικού', 'shma' ); ?>"
 			        aria-controls="login_password"
 			        aria-pressed="false">
 
@@ -101,7 +101,7 @@ function sigma_auth_login_form() {
 			<input type="hidden" name="rememberme" value="forever"/>
 			<?php
 			rv_button_arrow( [
-				'text'     => __( 'Σύνδεση στο Λογαριασμό', 'ruined' ),
+				'text'     => __( 'Σύνδεση στο Λογαριασμό', 'shma' ),
 				'url'      => '#',
 				'target'   => '_self',
 				'variant'  => 'black',

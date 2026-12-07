@@ -9,9 +9,9 @@ $is_yith = class_exists('YITH_Request_Quote');
     <div class="offcanvas-cart__content">
         <div class="offcanvas-cart__header">
             <h3 class="offcanvas-cart__title">
-                <?php echo $is_yith ? 'Λίστα Προσφοράς' : __('Καλάθι', 'ruined'); ?>
+                <?php echo $is_yith ? 'Λίστα Προσφοράς' : __('Καλάθι', 'shma'); ?>
             </h3>
-            <button class="offcanvas-cart__close" aria-label="<?php esc_attr_e('Κλείσιμο', 'ruined'); ?>">
+            <button class="offcanvas-cart__close" aria-label="<?php esc_attr_e('Κλείσιμο', 'shma'); ?>">
                 ✕
             </button>
         </div>

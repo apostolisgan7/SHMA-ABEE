@@ -101,8 +101,8 @@ function sigma_save_admin_entity_fields($user_id) {
         if ($old_status === 'pending' && $new_status === 'approved') {
             $user_info = get_userdata($user_id);
             $to = $user_info->user_email;
-            $subject = __( 'Ο λογαριασμός σας εγκρίθηκε!', 'ruined' );
-            $message = sprintf( __( 'Γεια σας, ο λογαριασμός σας στο %s εγκρίθηκε επιτυχώς. Μπορείτε πλέον να συνδεθείτε χρησιμοποιώντας τα στοιχεία σας.', 'ruined' ), 'ΣΗΜΑ' );
+            $subject = __( 'Ο λογαριασμός σας εγκρίθηκε!', 'shma' );
+            $message = sprintf( __( 'Γεια σας, ο λογαριασμός σας στο %s εγκρίθηκε επιτυχώς. Μπορείτε πλέον να συνδεθείτε χρησιμοποιώντας τα στοιχεία σας.', 'shma' ), 'ΣΗΜΑ' );
 
             wp_mail($to, $subject, $message);
         }

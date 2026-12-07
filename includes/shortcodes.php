@@ -2,7 +2,7 @@
 function rv_button_arrow( $args = [] ) {
     // default values
     $defaults = [
-        'text'          => __( 'Read more', 'ruined' ),
+        'text'          => __( 'Read more', 'shma' ),
         'url'           => '#',
         'target'        => '_self',
         'variant'       => 'black', // black | white

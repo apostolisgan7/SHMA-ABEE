@@ -38,7 +38,7 @@ $product_url = get_permalink($product->get_id());
             </div>
             <?php if ($product->get_sku()) : ?>
                 <span class="dgwt-wcas-sku">
-                    (ΚΩΔ: <?php echo esc_html($product->get_sku()); ?>)
+                    (<?php esc_html_e('ΚΩΔ', 'shma'); ?>: <?php echo esc_html($product->get_sku()); ?>)
                 </span>
             <?php endif; ?>
             <span class="dgwt-wcas-st-title">

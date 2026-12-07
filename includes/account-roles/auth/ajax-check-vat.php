@@ -142,8 +142,8 @@ function sigma_vies_cached_check_el_vat($vat_digits) {
     $result = [
         'valid'   => $valid,
         'message' => $valid
-            ? __('Έγκυρο ΑΦΜ μέσω VIES.', 'ruined')
-            : __('Το ΑΦΜ δεν είναι έγκυρο στο VIES.', 'ruined')
+            ? __('Έγκυρο ΑΦΜ μέσω VIES.', 'shma')
+            : __('Το ΑΦΜ δεν είναι έγκυρο στο VIES.', 'shma')
     ];
 
     // TTL: valid 6h, invalid 1h
@@ -166,7 +166,7 @@ function sigma_ajax_check_vat() {
     // ✅ Nonce
     if (!check_ajax_referer('sigma-register', 'nonce', false)) {
         wp_send_json_error([
-            'message' => __('Security error.', 'ruined')
+            'message' => __('Security error.', 'shma')
         ], 403);
     }
 
@@ -177,7 +177,7 @@ function sigma_ajax_check_vat() {
     if (!$rl['allowed']) {
         wp_send_json_error([
             'message' => sprintf(
-                __('Πολλές προσπάθειες. Δοκίμασε ξανά σε %d δευτ.', 'ruined'),
+                __('Πολλές προσπάθειες. Δοκίμασε ξανά σε %d δευτ.', 'shma'),
                 (int)$rl['retry_after']
             ),
         ], 429);
@@ -200,7 +200,7 @@ function sigma_ajax_check_vat() {
         sigma_rate_limit_hit($rl_key, 300);
 
         wp_send_json_error([
-            'message' => __('Το ΑΦΜ είναι υποχρεωτικό.', 'ruined')
+            'message' => __('Το ΑΦΜ είναι υποχρεωτικό.', 'shma')
         ], 400);
     }
 
@@ -213,7 +213,7 @@ function sigma_ajax_check_vat() {
         sigma_rate_limit_hit($rl_key, 300);
 
         wp_send_json_error([
-            'message' => __('Το ελληνικό ΑΦΜ πρέπει να έχει 9 ψηφία.', 'ruined')
+            'message' => __('Το ελληνικό ΑΦΜ πρέπει να έχει 9 ψηφία.', 'shma')
         ], 400);
     }
 
@@ -227,7 +227,7 @@ function sigma_ajax_check_vat() {
         sigma_rate_limit_hit($rl_key, 300);
 
         wp_send_json_success([
-            'message' => __('Οι Δήμοι δεν επιβεβαιώνονται μέσω VIES. Το ΑΦΜ καταχωρήθηκε.', 'ruined')
+            'message' => __('Οι Δήμοι δεν επιβεβαιώνονται μέσω VIES. Το ΑΦΜ καταχωρήθηκε.', 'shma')
         ], 200);
     }
 
@@ -238,7 +238,7 @@ function sigma_ajax_check_vat() {
      */
     if ($role === 'customer') {
         wp_send_json_success([
-            'message' => __('OK', 'ruined')
+            'message' => __('OK', 'shma')
         ], 200);
     }
 
@@ -251,7 +251,7 @@ function sigma_ajax_check_vat() {
         sigma_rate_limit_hit($rl_key, 300);
 
         wp_send_json_error([
-            'message' => __('Σφάλμα συστήματος.', 'ruined')
+            'message' => __('Σφάλμα συστήματος.', 'shma')
         ], 500);
     }
 

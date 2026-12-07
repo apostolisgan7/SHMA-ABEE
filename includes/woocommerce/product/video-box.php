@@ -58,7 +58,7 @@ if (!$video_image && !$video_title && !$video_text && !$video_link) {
                             <span class="button-arrow__fill"></span>
                         </span>
 
-                            <span class="button-arrow__text">Δείτε το Video</span>
+                            <span class="button-arrow__text"><?php esc_html_e('Δείτε το Video', 'shma'); ?></span>
                         </a>
                     </div>
                 <?php endif; ?>

@@ -4,7 +4,7 @@
     <div class="search-container" data-lenis-prevent>
         <div class="search-header">
             <div class="site-logo"><?php the_custom_logo(); ?></div>
-            <button type="button" class="search-close" aria-label="<?php esc_attr_e('Κλείσιμο αναζήτησης', 'ruined'); ?>">
+            <button type="button" class="search-close" aria-label="<?php esc_attr_e('Κλείσιμο αναζήτησης', 'shma'); ?>">
                 ✕
             </button>
         </div>
@@ -42,16 +42,16 @@
         <div class="search-content">
             <aside class="search-help">
                 <div class="help_top">
-                    <h4><?php esc_html_e('Βοήθεια', 'ruined'); ?></h4>
+                    <h4><?php esc_html_e('Βοήθεια', 'shma'); ?></h4>
                     <?php
                     $faq_url     = home_url('/sychnes-erotiseis/');
                     $contact_url = get_permalink(get_page_by_path('contact')) ?: home_url('/epikinonia/');
                     $account_url = wc_get_page_permalink('myaccount');
                     ?>
                     <ul>
-                        <li><a href="<?php echo esc_url($faq_url); ?>"><?php esc_html_e('Συχνές Ερωτήσεις', 'ruined'); ?></a></li>
-                        <li><a href="<?php echo esc_url($contact_url); ?>"><?php esc_html_e('Επικοινωνία', 'ruined'); ?></a></li>
-<!--                        <li><a href="--><?php //echo esc_url($account_url); ?><!--">--><?php //esc_html_e('Ο Λογαριασμός μου', 'ruined'); ?><!--</a></li>-->
+                        <li><a href="<?php echo esc_url($faq_url); ?>"><?php esc_html_e('Συχνές Ερωτήσεις', 'shma'); ?></a></li>
+                        <li><a href="<?php echo esc_url($contact_url); ?>"><?php esc_html_e('Επικοινωνία', 'shma'); ?></a></li>
+<!--                        <li><a href="--><?php //echo esc_url($account_url); ?><!--">--><?php //esc_html_e('Ο Λογαριασμός μου', 'shma'); ?><!--</a></li>-->
                     </ul>
                 </div>
                 <div class="help_bottom">
@@ -62,9 +62,9 @@
             <div class="search-results-wrapper">
                 <h4 class="section-title"
                     id="rv-search-title"
-                    data-default-title="<?php esc_attr_e('Δημοφιλή Προϊόντα', 'ruined'); ?>"
-                    data-results-title="<?php esc_attr_e('Αποτελέσματα Προϊόντων', 'ruined'); ?>">
-                    <?php esc_html_e('Δημοφιλή Προϊόντα', 'ruined'); ?>
+                    data-default-title="<?php esc_attr_e('Δημοφιλή Προϊόντα', 'shma'); ?>"
+                    data-results-title="<?php esc_attr_e('Αποτελέσματα Προϊόντων', 'shma'); ?>">
+                    <?php esc_html_e('Δημοφιλή Προϊόντα', 'shma'); ?>
                 </h4>
                 <div id="rv-default-products" class="rv-products-grid">
                     <div class="rv-grid-inner">

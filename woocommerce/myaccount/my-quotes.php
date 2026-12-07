@@ -93,7 +93,7 @@ foreach ( (array) $customer_quotes as $customer_quote ) {
 					class="nobr"><?php esc_html_e( 'Date', 'yith-woocommerce-request-a-quote' ); ?></span>
 			<?php // Ruined override: Total column removed — quotes never show prices ?>
 			<?php if ( $has_admin_messages ) : ?>
-				<th class="quote-admin-message"><span class="nobr"><?php esc_html_e( 'Απάντηση', 'ruined' ); ?></span></th>
+				<th class="quote-admin-message"><span class="nobr"><?php esc_html_e( 'Απάντηση', 'shma' ); ?></span></th>
 			<?php endif; ?>
 			<th class="order-status"></th>
 			<th class="quote-actions"></th>
@@ -135,7 +135,7 @@ foreach ( (array) $customer_quotes as $customer_quote ) {
 				</td>
 				<?php if ( $has_admin_messages ) : ?>
 					<?php $admin_message = rv_ywraq_quote_admin_message( $order ); ?>
-					<td class="quotes-admin-message" data-title="<?php esc_attr_e( 'Απάντηση', 'ruined' ); ?>"
+					<td class="quotes-admin-message" data-title="<?php esc_attr_e( 'Απάντηση', 'shma' ); ?>"
 						<?php echo '' !== $admin_message ? 'title="' . esc_attr( $admin_message ) . '"' : ''; ?>>
 						<?php echo '' !== $admin_message ? esc_html( wp_trim_words( $admin_message, 12, '…' ) ) : '—'; ?>
 					</td>

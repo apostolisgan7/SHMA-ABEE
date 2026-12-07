@@ -30,7 +30,7 @@ if ($use_manual) {
 
                     <?php if ($big_link && !empty($big_link['url'])):
                         rv_button_arrow([
-                                'text' => __('Δείτε περισσότερα', 'ruined'),
+                                'text' => __('Δείτε περισσότερα', 'shma'),
                                 'url' => $big_link['url'],
                                 'target' => $big_link['target'] ?: '_self',
                                 'variant' => 'white',
@@ -48,7 +48,7 @@ if ($use_manual) {
             </div>
             <!-- BOTTOM GRID -->
             <div class="bottom_grid">
-                <h2 class="bottom_title"><?= __('Διαβάστε Επίσης:', 'ruined') ?></h2>
+                <h2 class="bottom_title"><?= __('Διαβάστε Επίσης:', 'shma') ?></h2>
 
                 <?php if ($bottom_cards): ?>
                     <div class="hbg-bottom" data-animate="stagger-fade" data-animate-stagger="0.12">
@@ -116,7 +116,7 @@ $big_post = is_array($big_post) ? $big_post[0] : $big_post;
                 <?php
                 $btn_url = get_permalink($big_post->ID);
                 rv_button_arrow([
-                        'text' => __('Δείτε περισσότερα', 'ruined'),
+                        'text' => __('Δείτε περισσότερα', 'shma'),
                         'url' => $btn_url,
                         'target' => '_self',
                         'variant' => 'white',
@@ -132,7 +132,7 @@ $big_post = is_array($big_post) ? $big_post[0] : $big_post;
         </div>
         <!-- BOTTOM GRID -->
         <div class="bottom_grid">
-            <h2 class="bottom_title"><?= __('Διαβάστε Επίσης:', 'ruined') ?></h2>
+            <h2 class="bottom_title"><?= __('Διαβάστε Επίσης:', 'shma') ?></h2>
 
             <?php if ($bottom_posts): ?>
                 <div class="hbg-bottom" data-animate="stagger-fade" data-animate-stagger="0.12">

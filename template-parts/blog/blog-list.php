@@ -30,7 +30,7 @@ $f_cats      = $featured_id ? get_the_category($featured_id) : [];
                         <h1 class="rv-blog-hero__title"><?php echo esc_html(get_the_title($featured_id)); ?></h1>
                         <?php
                         rv_button_arrow([
-                            'text'          => __('Διαβάστε περισσότερα', 'ruined'),
+                            'text'          => __('Διαβάστε περισσότερα', 'shma'),
                             'url'           => get_permalink($featured_id),
                             'variant'       => 'black',
                             'icon_position' => 'left',
@@ -50,13 +50,13 @@ $f_cats      = $featured_id ? get_the_category($featured_id) : [];
              x-data="rvBlog({ cat: '<?php echo esc_js($active_cat); ?>', max: <?php echo (int) $wp_query->max_num_pages; ?> })">
         <div class="container sec_padding">
 
-            <h2 class="rv-blog-list__title" data-animate="title-reveal"><?php esc_html_e('Ενημερώσεις ανά κατηγορία', 'ruined'); ?></h2>
+            <h2 class="rv-blog-list__title" data-animate="title-reveal"><?php esc_html_e('Ενημερώσεις ανά κατηγορία', 'shma'); ?></h2>
 
             <?php if (!empty($categories)) : ?>
                 <div class="rv-tabs-nav rv-blog-tabs" role="tablist">
                     <a href="<?php echo esc_url($blog_url); ?>" role="tab"
                        :class="{active: cat === ''}"
-                       @click.prevent="setCat('', $el.href)"><?php esc_html_e('Όλα τα Άρθρα', 'ruined'); ?></a>
+                       @click.prevent="setCat('', $el.href)"><?php esc_html_e('Όλα τα Άρθρα', 'shma'); ?></a>
                     <?php foreach ($categories as $category) : ?>
                         <a href="<?php echo esc_url(get_category_link($category->term_id)); ?>" role="tab"
                            :class="{active: cat === '<?php echo esc_js($category->slug); ?>'}"
@@ -76,13 +76,13 @@ $f_cats      = $featured_id ? get_the_category($featured_id) : [];
                 ?>
             </div>
 
-            <p class="rv-blog-empty" x-show="empty" x-cloak><?php esc_html_e('Δεν βρέθηκαν άρθρα.', 'ruined'); ?></p>
+            <p class="rv-blog-empty" x-show="empty" x-cloak><?php esc_html_e('Δεν βρέθηκαν άρθρα.', 'shma'); ?></p>
 
             <div class="rv-load-more-wrap" x-show="page < max" x-cloak
                  :class="{'is-loading': loading}" @click.prevent="loadMore()">
                 <?php
                 rv_button_arrow([
-                    'text'          => __('Φόρτωσε περισσότερα', 'ruined'),
+                    'text'          => __('Φόρτωσε περισσότερα', 'shma'),
                     'url'           => '#',
                     'variant'       => 'black',
                     'icon_position' => 'left',

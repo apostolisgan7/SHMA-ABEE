@@ -37,8 +37,8 @@ if ($is_product_search) {
     }
 
     $title = $search_term
-            ? 'Αποτελέσματα για “' . $search_term . '”'
-            : 'Αποτελέσματα αναζήτησης';
+            ? sprintf(__('Αποτελέσματα για “%s”', 'shma'), $search_term)
+            : __('Αποτελέσματα αναζήτησης', 'shma');
 
     $hero_color = $search_settings['product_search_hero_color'] ?? 'dark';
     $text = $search_settings['text'] ?? '';
@@ -75,7 +75,7 @@ elseif (is_product_taxonomy()) {
             ? wp_get_attachment_image_url($default_hero_image, 'full')
             : get_template_directory_uri() . '/src/img/default.png';
 
-    $title = 'Αποτελέσματα για “' . single_term_title('', false) . '”';
+    $title = sprintf(__('Αποτελέσματα για “%s”', 'shma'), single_term_title('', false));
 
     $hero_color = $taxonomy_settings['product_taxonomy_hero_color'] ?? 'dark';
     $text = $taxonomy_settings['text'] ?? '';
@@ -94,7 +94,7 @@ elseif ($is_wc_listing) {
             ? wp_get_attachment_image_url($default_hero_image, 'full')
             : get_template_directory_uri() . '/src/img/default.png';
 
-    $title = 'Όλα τα προϊόντα';
+    $title = __('Όλα τα προϊόντα', 'shma');
     $hero_color = 'dark';
     $text = '';
     $button = null;
@@ -207,7 +207,7 @@ if ($video_url) {
             <div class="bottom_content">
                 <?php if (!empty($button['url'])) :
                     rv_button_arrow([
-                            'text' => $button['title'] ?? 'Επικοινωνήστε μαζί μας',
+                            'text' => $button['title'] ?? __('Επικοινωνήστε μαζί μας', 'shma'),
                             'url' => $button['url'],
                             'target' => $button['target'] ?? '_self',
                             'variant' => $button_variant,

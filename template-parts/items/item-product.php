@@ -51,9 +51,9 @@ $in_stock = $product ? $product->is_in_stock() : false;
 // Stock status display — prefer the "_erp_availability" meta (synced from SoftOne), fallback to Woo stock status
 $stock_status = $product ? $product->get_stock_status() : 'outofstock';
 $stock_map = [
-    'instock'     => ['label' => __('Διαθέσιμο', 'ruined'),          'mod' => 'rv-product-card__stock--instock'],
-    'outofstock'  => ['label' => __('Μη διαθέσιμο', 'ruined'),       'mod' => 'rv-product-card__stock--outofstock'],
-    'onbackorder' => ['label' => __('Κατόπιν παραγγελίας', 'ruined'), 'mod' => 'rv-product-card__stock--backorder'],
+    'instock'     => ['label' => __('Διαθέσιμο', 'shma'),          'mod' => 'rv-product-card__stock--instock'],
+    'outofstock'  => ['label' => __('Μη διαθέσιμο', 'shma'),       'mod' => 'rv-product-card__stock--outofstock'],
+    'onbackorder' => ['label' => __('Κατόπιν παραγγελίας', 'shma'), 'mod' => 'rv-product-card__stock--backorder'],
 ];
 $stock_info = $stock_map[$stock_status] ?? null;
 
@@ -66,7 +66,7 @@ if ($erp_availability !== '') {
 
 // CTA Logic
 $show_add_to_cart = $product && $product->is_purchasable() && $in_stock;
-$add_to_cart_text = $show_add_to_cart ? __('Προσθήκη', 'ruined') : __('Περισσότερα', 'ruined');
+$add_to_cart_text = $show_add_to_cart ? __('Προσθήκη', 'shma') : __('Περισσότερα', 'shma');
 ?>
 
 <li class="rv-product-card">

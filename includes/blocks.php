@@ -29,7 +29,7 @@ class Ruined_Blocks {
             [
                 [
                     'slug'  => 'ruined-blocks',
-                    'title' => __('Shma Blocks', 'ruined'),
+                    'title' => __('Shma Blocks', 'shma'),
                     'icon'  => 'wordpress',
                 ],
             ]
@@ -81,7 +81,7 @@ class Ruined_Blocks {
                 // effect once acf_block_version is 3, so it's omitted.
                 $block_args = [
                     'name'                  => $block_name,
-                    'title'                 => __($block_title, 'ruined'),
+                    'title'                 => __($block_title, 'shma'),
                     'render_template'       => "blocks/{$block}/block.php",
                     'render_callback'       => [$this, 'render_block'],
                     'category'              => 'ruined-blocks',

@@ -11,7 +11,7 @@ function sigma_ajax_register() {
     // 🔐 Nonce Check
     if ( ! check_ajax_referer( 'sigma-register', 'nonce', false ) ) {
         wp_send_json_error([
-            'html' => '<ul class="woocommerce-error"><li>' . __( 'Security error.', 'ruined' ) . '</li></ul>'
+            'html' => '<ul class="woocommerce-error"><li>' . __( 'Security error.', 'shma' ) . '</li></ul>'
         ], 403);
     }
 
@@ -23,7 +23,7 @@ function sigma_ajax_register() {
         wp_send_json_error([
             'html' => '<ul class="woocommerce-error"><li>' .
                 sprintf(
-                    __( 'Πολλές προσπάθειες. Δοκίμασε ξανά σε %d δευτ.', 'ruined' ),
+                    __( 'Πολλές προσπάθειες. Δοκίμασε ξανά σε %d δευτ.', 'shma' ),
                     (int) $rl['retry_after']
                 ) .
                 '</li></ul>'
@@ -46,28 +46,28 @@ function sigma_ajax_register() {
     $allowed_types = ['customer', 'company', 'municipality'];
 
     if (!in_array($type, $allowed_types, true)) {
-        $errors->add('invalid_type', __( 'Invalid customer type.', 'ruined' ));
+        $errors->add('invalid_type', __( 'Invalid customer type.', 'shma' ));
     }
 
     // Κοινά πεδία (Phone) — ίδιος κανόνας με το native WC registration path (register.php): Ελλάδα, 10 ψηφία
     $phone = isset($_POST['phone']) ? sanitize_text_field($_POST['phone']) : '';
     if ( empty($phone) ) {
-        $errors->add('phone_required', __( 'Το τηλέφωνο είναι υποχρεωτικό.', 'ruined' ));
+        $errors->add('phone_required', __( 'Το τηλέφωνο είναι υποχρεωτικό.', 'shma' ));
     } elseif ( strlen( preg_replace( '/\D/', '', $phone ) ) !== 10 ) {
-        $errors->add('phone_format', __( 'Το τηλέφωνο πρέπει να έχει 10 ψηφία.', 'ruined' ));
+        $errors->add('phone_format', __( 'Το τηλέφωνο πρέπει να έχει 10 ψηφία.', 'shma' ));
     }
 
     // Όνομα / Επώνυμο (υποχρεωτικά για όλους τους τύπους)
     $first_name = isset($_POST['first_name']) ? sanitize_text_field($_POST['first_name']) : '';
     $last_name  = isset($_POST['last_name']) ? sanitize_text_field($_POST['last_name']) : '';
     if ( empty($first_name) || empty($last_name) ) {
-        $errors->add('name_required', __( 'Το όνομα και το επώνυμο είναι υποχρεωτικά.', 'ruined' ));
+        $errors->add('name_required', __( 'Το όνομα και το επώνυμο είναι υποχρεωτικά.', 'shma' ));
     }
 
     // Αποδοχή όρων χρήσης (υποχρεωτική)
     $accept_terms = isset($_POST['accept_terms']) && $_POST['accept_terms'] === '1';
     if ( ! $accept_terms ) {
-        $errors->add('terms_required', __( 'Πρέπει να αποδεχτείτε τους όρους χρήσης.', 'ruined' ));
+        $errors->add('terms_required', __( 'Πρέπει να αποδεχτείτε τους όρους χρήσης.', 'shma' ));
     }
 
     $newsletter_optin = isset($_POST['newsletter_optin']) && $_POST['newsletter_optin'] === '1';
@@ -76,27 +76,27 @@ function sigma_ajax_register() {
         if ( $type === 'company' ) {
             $company_name = isset($_POST['company_name']) ? sanitize_text_field($_POST['company_name']) : '';
             if ( empty($company_name) ) {
-                $errors->add('company_required', __( 'Η επωνυμία εταιρείας είναι υποχρεωτική.', 'ruined' ));
+                $errors->add('company_required', __( 'Η επωνυμία εταιρείας είναι υποχρεωτική.', 'shma' ));
             }
         }
 
         if ( $type === 'municipality' ) {
             $municipality_name = isset($_POST['municipality_name']) ? sanitize_text_field($_POST['municipality_name']) : '';
             if ( empty($municipality_name) ) {
-                $errors->add('municipality_required', __( 'Το όνομα δήμου είναι υποχρεωτικό.', 'ruined' ));
+                $errors->add('municipality_required', __( 'Το όνομα δήμου είναι υποχρεωτικό.', 'shma' ));
             }
         }
 
         $vat = isset($_POST['vat']) ? sanitize_text_field($_POST['vat']) : '';
         if (empty($vat)) {
-            $errors->add('vat_required', __( 'Το ΑΦΜ είναι υποχρεωτικό.', 'ruined' ));
+            $errors->add('vat_required', __( 'Το ΑΦΜ είναι υποχρεωτικό.', 'shma' ));
         } else {
             $vat = preg_replace('/\D/', '', $vat);
             if (strlen($vat) !== 9) {
-                $errors->add('vat_format', __( 'Το ελληνικό ΑΦΜ πρέπει να έχει 9 ψηφία.', 'ruined' ));
+                $errors->add('vat_format', __( 'Το ελληνικό ΑΦΜ πρέπει να έχει 9 ψηφία.', 'shma' ));
             }
             if ($type === 'company' && ! sigma_validate_vat_vies('EL', $vat)) {
-                $errors->add('vat_invalid', __( 'Το ΑΦΜ δεν είναι έγκυρο στο VIES.', 'ruined' ));
+                $errors->add('vat_invalid', __( 'Το ΑΦΜ δεν είναι έγκυρο στο VIES.', 'shma' ));
             }
         }
     }
@@ -119,10 +119,10 @@ function sigma_ajax_register() {
     $password = isset($_POST['password']) ? $_POST['password'] : '';
 
     if (empty($email) || !is_email($email)) {
-        $errors->add('invalid_email', __( 'Παρακαλώ δώστε ένα έγκυρο email.', 'ruined' ));
+        $errors->add('invalid_email', __( 'Παρακαλώ δώστε ένα έγκυρο email.', 'shma' ));
     }
     if (empty($password) || strlen($password) < 8) {
-        $errors->add('weak_password', __( 'Ο κωδικός πρέπει να έχει τουλάχιστον 8 χαρακτήρες.', 'ruined' ));
+        $errors->add('weak_password', __( 'Ο κωδικός πρέπει να έχει τουλάχιστον 8 χαρακτήρες.', 'shma' ));
     }
 
     if ($errors->has_errors()) {
@@ -234,7 +234,7 @@ function sigma_ajax_register() {
     wp_mail( $admin_email, $subject, $message );
 
     // Email στον χρήστη: "Λάβαμε την αίτησή σας"
-    $user_subject = sprintf( __( 'Λάβαμε την αίτησή σας — %s', 'ruined' ), $site_name );
+    $user_subject = sprintf( __( 'Λάβαμε την αίτησή σας — %s', 'shma' ), $site_name );
     $user_message  = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;">';
     $user_message .= '<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:32px 0;">';
     $user_message .= '<tr><td align="center">';
@@ -262,8 +262,8 @@ function sigma_ajax_register() {
     // 3. Επιστροφή JSON Success αλλά ΧΩΡΙΣ redirect (σταματάμε το flow εδώ)
     wp_send_json_success([
         'redirect'    => false,
-        'html'        => '<div class="woocommerce-message">' . __( 'Η εγγραφή ολοκληρώθηκε! Ο λογαριασμός σας τελεί υπό έγκριση από τη διαχείριση. Θα λάβετε email μόλις ενεργοποιηθεί.', 'ruined' ) . '</div>',
+        'html'        => '<div class="woocommerce-message">' . __( 'Η εγγραφή ολοκληρώθηκε! Ο λογαριασμός σας τελεί υπό έγκριση από τη διαχείριση. Θα λάβετε email μόλις ενεργοποιηθεί.', 'shma' ) . '</div>',
         'vat_valid'   => true, // Το θεωρούμε true για το UI αφού πέρασε το validation
-        'vat_message' => __( 'Το ΑΦΜ καταχωρήθηκε επιτυχώς.', 'ruined' ),
+        'vat_message' => __( 'Το ΑΦΜ καταχωρήθηκε επιτυχώς.', 'shma' ),
     ]);
 }

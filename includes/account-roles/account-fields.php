@@ -17,7 +17,7 @@ add_action('woocommerce_edit_account_form', function () {
     ?>
 
     <fieldset>
-        <legend>Επιπλέον Στοιχεία</legend>
+        <legend><?php esc_html_e('Επιπλέον Στοιχεία', 'shma'); ?></legend>
         <?php if (in_array('company', $user->roles)) :
 
             $company = get_user_meta($user_id, 'company_name', true);
@@ -25,7 +25,7 @@ add_action('woocommerce_edit_account_form', function () {
 
             <!-- Company Name -->
             <p class="woocommerce-form-row form-row form-row-wide">
-                <label for="company_name">Επωνυμία Εταιρείας</label>
+                <label for="company_name"><?php esc_html_e('Επωνυμία Εταιρείας', 'shma'); ?></label>
                 <input type="text"
                        name="company_name"
                        id="company_name"
@@ -41,7 +41,7 @@ add_action('woocommerce_edit_account_form', function () {
 
             <!-- Municipality Name -->
             <p class="woocommerce-form-row form-row form-row-wide">
-                <label for="municipality_name">Όνομα Δήμου</label>
+                <label for="municipality_name"><?php esc_html_e('Επωνυμία Φορέα', 'shma'); ?></label>
                 <input type="text"
                        name="municipality_name"
                        id="municipality_name"
@@ -52,7 +52,7 @@ add_action('woocommerce_edit_account_form', function () {
 
         <!-- Phone -->
         <p class="woocommerce-form-row form-row form-row-wide">
-            <label for="phone">Τηλέφωνο</label>
+            <label for="phone"><?php esc_html_e('Τηλέφωνο', 'shma'); ?></label>
             <input type="text"
                    name="phone"
                    id="phone"
@@ -61,7 +61,7 @@ add_action('woocommerce_edit_account_form', function () {
 
         <!-- Address -->
         <p class="woocommerce-form-row form-row form-row-wide">
-            <label for="billing_address_1">Διεύθυνση</label>
+            <label for="billing_address_1"><?php esc_html_e('Διεύθυνση', 'shma'); ?></label>
             <input type="text"
                    name="billing_address_1"
                    id="billing_address_1"
@@ -70,7 +70,7 @@ add_action('woocommerce_edit_account_form', function () {
 
         <!-- VAT (all roles; also prefills the quote form) -->
         <p class="woocommerce-form-row form-row form-row-wide">
-            <label for="vat">ΑΦΜ</label>
+            <label for="vat"><?php esc_html_e('ΑΦΜ', 'shma'); ?></label>
             <input type="text"
                    name="vat"
                    id="vat"
@@ -118,7 +118,7 @@ add_action('woocommerce_save_account_details_errors', function ($errors, $user) 
 
     if (in_array('company', $user_roles)) {
         if (empty($_POST['vat'])) {
-            $errors->add('vat_error', 'Το ΑΦΜ είναι υποχρεωτικό για εταιρείες.');
+            $errors->add('vat_error', __('Το ΑΦΜ είναι υποχρεωτικό για εταιρείες.', 'shma'));
         }
     }
 

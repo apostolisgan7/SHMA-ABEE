@@ -73,7 +73,7 @@ add_filter('rank_math/frontend/breadcrumb/items', function ($crumbs) {
 
     foreach ($crumbs as $index => $crumb) {
         if ($archive_link && isset($crumb[1]) && untrailingslashit($crumb[1]) === untrailingslashit($archive_link)) {
-            $crumbs[$index][0] = 'Υπηρεσίες';
+            $crumbs[$index][0] = __('Υπηρεσίες', 'shma');
             $crumbs[$index][1] = $services_url;
         }
     }

@@ -40,9 +40,10 @@ if (!defined('ABSPATH')) {
                 <?php _e('Δημιουργία Λογαριασμού', 'ruined'); ?>
             </h2>
 
-            <p class="sigma-auth-subtitle">
-                <?php _e('Καλύπτουμε πλήρως όλες τις ανάγκες του κλάδου, προσφέροντας ολοκληρωμένες λύσεις.', 'ruined'); ?>
+            <p class="sigma-auth-subtitle sigma-auth-subtitle--login">
+                <?php _e('Συνδεθείτε με το email και τον κωδικό σας για να έχετε πρόσβαση στον λογαριασμό σας.', 'ruined'); ?>
             </p>
+
         </div>
 
         <!-- Role tabs -->
@@ -138,7 +139,7 @@ if (!defined('ABSPATH')) {
 
                 <a class="sigma-auth-forgot js-auth-forgot"
                    href="<?php echo esc_url(wp_lostpassword_url()); ?>">
-                    <?php _e('Ξεχάσατε το κωδικό σας;', 'ruined'); ?>
+                    <?php _e('Ξεχάσατε τον κωδικό σας;', 'ruined'); ?>
                 </a>
 
             </div>

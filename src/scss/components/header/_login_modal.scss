@@ -112,12 +112,17 @@
   display: block;
 }
 
+[data-auth-mode="login"] .sigma-auth-subtitle--login {
+  display: block;
+}
+
 // Role tabs only matter for signup — login works with any account type
 [data-auth-mode="login"] .sigma-auth-roles {
   display: none;
 }
 
 .sigma-auth-subtitle {
+  display: none;
   font-size: clamp(14px, 3vw, 15px);
   line-height: 1.2;
   margin-bottom: 10px;

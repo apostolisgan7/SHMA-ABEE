@@ -132,7 +132,7 @@ function sigma_auth_register_form() {
                name="municipality_name"
                id="municipality_name<?php echo esc_attr($form_suffix); ?>"
                placeholder=" ">
-        <label for="municipality_name<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Όνομα Δήμου', 'ruined' ); ?></label>
+        <label for="municipality_name<?php echo esc_attr($form_suffix); ?>"><?php esc_html_e( 'Επωνυμία Φορέα', 'ruined' ); ?></label>
     </p>
 
     <!-- ================= ΤΗΛΕΦΩΝΟ (ΟΛΟΙ) ================= -->

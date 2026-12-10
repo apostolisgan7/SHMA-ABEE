@@ -49,6 +49,18 @@ export function initProductCatExclusiveFilter() {
         const link = e.target.closest('.yith-wcan-filter[data-taxonomy="product_cat"] label > a');
         if (!link) return;
 
+        // On live, YITH renders sub-terms without their checkbox, and its handler only
+        // toggles that checkbox, so the click does nothing. Follow the term URL instead.
+        if (!link.parentElement.querySelector('input')) {
+            e.stopPropagation();
+            // The URL carries "active-parent,clicked-term" (an OR), so keep only the last one.
+            const url = new URL(link.href);
+            const terms = url.searchParams.get('product_cat');
+            if (terms) url.searchParams.set('product_cat', terms.split(',').pop());
+            window.location.assign(url);
+            return;
+        }
+
         const clickedBlock = link.closest('.yith-wcan-filter');
         const preset = link.closest('.yith-wcan-filters');
         if (!clickedBlock || !preset) return;

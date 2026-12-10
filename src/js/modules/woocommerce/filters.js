@@ -50,15 +50,14 @@ export function initProductCatExclusiveFilter() {
         if (!link) return;
 
         // On live, YITH renders sub-terms without their checkbox, and its handler only
-        // toggles that checkbox, so the click does nothing. Follow the term URL instead.
+        // toggles that checkbox. Add it before the click reaches YITH (we run in capture).
         if (!link.parentElement.querySelector('input')) {
-            e.stopPropagation();
-            // The URL carries "active-parent,clicked-term" (an OR), so keep only the last one.
-            const url = new URL(link.href);
-            const terms = url.searchParams.get('product_cat');
-            if (terms) url.searchParams.set('product_cat', terms.split(',').pop());
-            window.location.assign(url);
-            return;
+            // The URL is "active-parent,clicked-term": the term is the last one.
+            const slug = new URL(link.href).searchParams.get('product_cat')?.split(',').pop();
+            if (slug) {
+                const input = Object.assign(document.createElement('input'), { type: 'checkbox', value: slug, hidden: true });
+                link.before(input);
+            }
         }
 
         const clickedBlock = link.closest('.yith-wcan-filter');

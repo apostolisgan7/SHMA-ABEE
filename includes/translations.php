@@ -9,13 +9,24 @@
 
 defined('ABSPATH') || exit;
 
+// Without WPML the filter returns null, so Greek stays on.
+function ruined_is_greek() {
+    return in_array(apply_filters('wpml_current_language', null), [null, 'el'], true);
+}
+
 function ruined_translation_strings() {
+    if (!ruined_is_greek()) {
+        return [];
+    }
     return [
         'Add to cart'      => 'Προσθήκη στο καλάθι',
         'View cart'        => 'Προβολή καλαθιού',
         'Checkout'         => 'Ολοκλήρωση παραγγελίας',
         'Continue shopping' => 'Συνέχεια αγορών',
         'Related products' => 'Σχετικά προϊόντα',
+
+        // YITH quote email heading "Request #123" (empty in the plugin's el .po)
+        'Request'          => 'Αίτημα',
 
         // WP core login error strings (surfaced by wp_signon() in the AJAX login handler)
         'Unknown email address. Check again or try your username.' => 'Άγνωστη διεύθυνση email. Ελέγξτε ξανά ή δοκιμάστε το όνομα χρήστη σας.',
@@ -55,8 +66,8 @@ function ruined_translate_ngettext($translated, $single, $plural, $number, $doma
  * Greek text regardless of what's stored in the option.
  */
 add_filter('pre_option_ywraq_show_already_in_quote', function () {
-    return 'Αυτό το προϊόν βρίσκεται ήδη στη λίστα αίτησης προσφοράς σας.';
+    return ruined_is_greek() ? 'Αυτό το προϊόν βρίσκεται ήδη στη λίστα αίτησης προσφοράς σας.' : false;
 });
 add_filter('pre_option_ywraq_show_product_added', function () {
-    return 'Το προϊόν προστέθηκε στη λίστα';
+    return ruined_is_greek() ? 'Το προϊόν προστέθηκε στη λίστα' : false;
 });

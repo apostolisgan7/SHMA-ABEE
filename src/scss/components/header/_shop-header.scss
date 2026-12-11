@@ -473,6 +473,8 @@
     cursor: pointer;
     padding: 0;
     display: none;
+    // The global button "transition: all" fights the GSAP header intro and makes the icon lag.
+    transition: none;
 
 
     .line {

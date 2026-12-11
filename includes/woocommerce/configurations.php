@@ -963,6 +963,14 @@ add_filter('yith_wcan_is_filter_relevant', function ($is_relevant, $filter) {
 }, 10, 2);
 
 
+// Open the current category's own item so its sub-categories show. YITH applies this
+// when each (lazy-loaded) filter arrives, however late that is.
+add_filter('yith_wcan_shortcodes_script_args', function ($args) {
+    $args['show_current_children'] = true;
+    return $args;
+});
+
+
 // Rank Math breadcrumbs default to the first term alphabetically, which cuts the
 // category tree. Use the deepest assigned category instead.
 add_filter('rank_math/frontend/breadcrumb/main_term', function ($term, $terms) {

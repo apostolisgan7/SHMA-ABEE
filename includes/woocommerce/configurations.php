@@ -841,6 +841,31 @@ foreach (['created_product_cat', 'edited_product_cat'] as $rv_cat_order_hook) {
     });
 }
 
+// Το YITH ταξινομεί το φίλτρο με term_order (meta WC 'order') και κρύβει σιωπηλά
+// τις κατηγορίες που δεν έχουν αυτό το meta. Δίνουμε σε κάθε κατηγορία χωρίς meta
+// την επόμενη διαθέσιμη θέση: στις νέες με την δημιουργία, στις υπάρχουσες μία φορά.
+function rv_assign_missing_cat_order() {
+    global $wpdb;
+    $ids = get_terms([
+        'taxonomy'   => 'product_cat',
+        'hide_empty' => false,
+        'fields'     => 'ids',
+        'meta_query' => [['key' => 'order', 'compare' => 'NOT EXISTS']],
+    ]);
+    if (is_wp_error($ids) || !$ids) return;
+
+    $next = 1 + (int) $wpdb->get_var("SELECT MAX(CAST(meta_value AS UNSIGNED)) FROM {$wpdb->termmeta} WHERE meta_key = 'order'");
+    foreach ($ids as $id) {
+        update_term_meta($id, 'order', $next++);
+    }
+}
+add_action('created_product_cat', 'rv_assign_missing_cat_order', 20);
+add_action('admin_init', function () {
+    if (get_option('rv_cat_order_backfilled')) return;
+    rv_assign_missing_cat_order();
+    update_option('rv_cat_order_backfilled', 1);
+});
+
 // Στη Shop σελίδα (όλα τα προϊόντα), με την προεπιλεγμένη ταξινόμηση, ομαδοποίηση κατά κατηγορία βάσει της παραπάνω σειράς
 add_action('pre_get_posts', function ($query) {
     if (is_admin() || !$query->is_main_query() || !is_shop()) return;

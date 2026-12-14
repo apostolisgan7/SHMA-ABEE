@@ -50,7 +50,7 @@ global $product;
                     break;
             }
 
-            $erp_availability = get_post_meta($product->get_id(), '_erp_availability', true);
+            $erp_availability = rv_get_erp_availability($product->get_id());
             if ($erp_availability !== '') {
                 $status_label = $erp_availability;
                 $availability_class = 'availability-' . sanitize_html_class(sanitize_title($erp_availability));

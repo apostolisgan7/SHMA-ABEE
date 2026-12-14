@@ -57,7 +57,7 @@ $stock_map = [
 ];
 $stock_info = $stock_map[$stock_status] ?? null;
 
-$erp_availability = $product ? get_post_meta($product->get_id(), '_erp_availability', true) : '';
+$erp_availability = $product ? rv_get_erp_availability($product->get_id()) : '';
 if ($erp_availability !== '') {
     if ($stock_info === null) $stock_info = [];
     $stock_info['label'] = $erp_availability;

@@ -77,11 +77,11 @@
         }
 
         &.stock-backorder {
-          color: #171717;
+          color: $secondary-color;
 
           &::before {
-            background: #171717;
-            border-radius: 50%;
+            background: $secondary-color;
+            border-radius: 0;
           }
         }
       }

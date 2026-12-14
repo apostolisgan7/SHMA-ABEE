@@ -82,6 +82,18 @@ foreach ( array( 'tinvwl_wishlist_header_title', 'tinvwl_default_wishlist_title'
     } );
 }
 
+/**
+ * ERP availability label ("Κατόπιν Παραγγελίας" …). The ERP sync stores it as the global
+ * attribute pa_erp_availability; the old _erp_availability meta is kept as a fallback.
+ */
+function rv_get_erp_availability( $product_id ) {
+    $terms = taxonomy_exists( 'pa_erp_availability' ) ? wp_get_post_terms( $product_id, 'pa_erp_availability', array( 'fields' => 'names' ) ) : array();
+    if ( ! is_wp_error( $terms ) && $terms ) {
+        return $terms[0];
+    }
+    return (string) get_post_meta( $product_id, '_erp_availability', true );
+}
+
 // "In stock" filter: also hide products the ERP labels "Κατόπιν Παραγγελίας" (YITH counts backorder as in stock).
 add_action( 'woocommerce_product_query', function ( $q ) {
     if ( empty( $_GET['instock_filter'] ) ) {
@@ -94,4 +106,13 @@ add_action( 'woocommerce_product_query', function ( $q ) {
         array( 'key' => '_erp_availability', 'value' => 'Κατόπιν', 'compare' => 'NOT LIKE' ),
     );
     $q->set( 'meta_query', $mq );
+
+    if ( taxonomy_exists( 'pa_erp_availability' ) ) {
+        $ids = get_terms( array( 'taxonomy' => 'pa_erp_availability', 'name__like' => 'Κατόπιν', 'fields' => 'ids', 'hide_empty' => false ) );
+        if ( $ids && ! is_wp_error( $ids ) ) {
+            $tq   = (array) $q->get( 'tax_query' );
+            $tq[] = array( 'taxonomy' => 'pa_erp_availability', 'field' => 'term_id', 'terms' => $ids, 'operator' => 'NOT IN' );
+            $q->set( 'tax_query', $tq );
+        }
+    }
 } );

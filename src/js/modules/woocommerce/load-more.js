@@ -86,4 +86,40 @@ export function initLoadMoreProducts() {
             }
         });
     }
+
+    // 3. BACK TO LIST: remember scroll + loaded pages when opening a product, restore on return
+    const KEY = 'rv_list_state';
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.products .rv-product-card a')) return;
+        const grid = document.querySelector('.products');
+        sessionStorage.setItem(KEY, JSON.stringify({
+            url: location.href,
+            y: window.scrollY,
+            page: parseInt(grid?.dataset.page || '1', 10),
+        }));
+    });
+
+    const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    sessionStorage.removeItem(KEY);
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (saved && saved.url === location.href && nav?.type === 'back_forward') {
+        history.scrollRestoration = 'manual';
+        const restore = async () => {
+            const grid = document.querySelector('.products');
+            // shortcut: re-clicks "load more" until the old page count is back, 8 tries max per page
+            while (grid && parseInt(grid.dataset.page || '1', 10) < saved.page) {
+                const btn = document.querySelector('.rv-load-more');
+                if (!btn) break;
+                const before = parseInt(grid.dataset.page || '1', 10);
+                btn.click();
+                for (let i = 0; i < 80 && parseInt(grid.dataset.page || '1', 10) === before; i++) {
+                    await new Promise((r) => setTimeout(r, 100));
+                }
+                if (parseInt(grid.dataset.page || '1', 10) === before) break;
+            }
+            if (window.__lenis__) window.__lenis__.scrollTo(saved.y, { immediate: true });
+            else window.scrollTo(0, saved.y);
+        };
+        window.addEventListener('load', () => setTimeout(restore, 300));
+    }
 }

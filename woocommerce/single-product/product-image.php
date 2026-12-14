@@ -25,7 +25,11 @@ $gallery_ids = $product->get_gallery_image_ids();
 // array_values reindexes 0..n-1 after array_filter drops empty ids, so
 // position-based checks below (slicing the first 4, flagging index 3)
 // can rely on $index actually meaning "position", not a possibly-gapped key.
-$all_ids = array_values(array_filter(array_merge([$featured_id], $gallery_ids)));
+// Drop ids whose attachment/file is gone (they rendered as empty slides/thumbs) and duplicates.
+$all_ids = array_values(array_unique(array_filter(
+    array_merge([$featured_id], $gallery_ids),
+    fn ($id) => $id && wp_get_attachment_image_url($id, 'full')
+)));
 
 // Αν δεν υπάρχει καμία εικόνα, βάζουμε το placeholder string για να παίξει το loop
 if ( empty( $all_ids ) ) {

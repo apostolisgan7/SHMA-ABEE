@@ -2,11 +2,11 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('shopSorting', () => ({
         open: false,
         selectEl: null,
-        currentLabel: 'Ανά ημερομηνία',
+        currentLabel: 'Νεότερα πρώτα',
 
         options: [
             { value: 'menu_order', label: 'Ανά προεπιλογή' },
-            { value: 'date', label: 'Ανά ημερομηνία' },
+            { value: 'date', label: 'Νεότερα πρώτα' },
             { value: 'popularity', label: 'Δημοφιλή' },
         ],
 

@@ -21,7 +21,7 @@ function rv_render_load_more_button() {
     <div class="rv-load-more-wrap">
         <?php
         rv_button_arrow([
-            'text' => __('Φόρτωσε περισσότερα', 'shma'),
+            'text' => __('Περισσότερα', 'shma'),
             'url' => '#',
             'target' => '_self',
             'variant' => 'black',

@@ -801,7 +801,7 @@ document.addEventListener('DOMContentLoaded', function () {
 JS;
     $script = strtr($script, [
         "'__L_popularity__'" => wp_json_encode(__('Δημοφιλή', 'shma')),
-        "'__L_date__'"       => wp_json_encode(__('Ανά ημερομηνία', 'shma')),
+        "'__L_date__'"       => wp_json_encode(__('Νεότερα πρώτα', 'shma')),
         "'__L_title__'"      => wp_json_encode(__('Ανά αλφαβητική σειρά', 'shma')),
     ]);
     echo '<script>' . $script . '</script>';

@@ -74,3 +74,24 @@ add_action( 'init', function() {
 
 // Επιπλέον fix αν το σφάλμα επιμένει σε REST API/Admin περιβάλλον
 add_filter( 'woocommerce_persist_notices', '__return_true' );
+// TI Wishlist: the default title is stored as HTML entities (&Lambda;…) and gets escaped again on output.
+foreach ( array( 'tinvwl_wishlist_header_title', 'tinvwl_default_wishlist_title' ) as $tag ) {
+    add_filter( $tag, function ( $title ) {
+        // shortcut: two decode passes cover single/double-encoded titles, add more if a third level ever shows up.
+        return html_entity_decode( html_entity_decode( (string) $title, ENT_QUOTES, 'UTF-8' ), ENT_QUOTES, 'UTF-8' );
+    } );
+}
+
+// "In stock" filter: also hide products the ERP labels "Κατόπιν Παραγγελίας" (YITH counts backorder as in stock).
+add_action( 'woocommerce_product_query', function ( $q ) {
+    if ( empty( $_GET['instock_filter'] ) ) {
+        return;
+    }
+    $mq   = (array) $q->get( 'meta_query' );
+    $mq[] = array(
+        'relation' => 'OR',
+        array( 'key' => '_erp_availability', 'compare' => 'NOT EXISTS' ),
+        array( 'key' => '_erp_availability', 'value' => 'Κατόπιν', 'compare' => 'NOT LIKE' ),
+    );
+    $q->set( 'meta_query', $mq );
+} );

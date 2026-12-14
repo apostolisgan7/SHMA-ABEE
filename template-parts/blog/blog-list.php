@@ -82,7 +82,7 @@ $f_cats      = $featured_id ? get_the_category($featured_id) : [];
                  :class="{'is-loading': loading}" @click.prevent="loadMore()">
                 <?php
                 rv_button_arrow([
-                    'text'          => __('Φόρτωσε περισσότερα', 'shma'),
+                    'text'          => __('Περισσότερα', 'shma'),
                     'url'           => '#',
                     'variant'       => 'black',
                     'icon_position' => 'left',

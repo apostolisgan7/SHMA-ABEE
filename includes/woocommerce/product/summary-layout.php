@@ -27,7 +27,7 @@ if (!$is_variable) {
 $default_open = $is_variable ? 'tech' : ($has_simple_attributes ? 'tech' : ($same_products ? 'related' : 'null'));
 ?>
 
-<div class="rv-summary-accordion" x-data="{ open: '<?php echo $default_open; ?>' }">
+<div class="rv-summary-accordion" x-data="{ open: '<?php echo $default_open; ?>', rel: <?php echo $same_products ? 'true' : 'false'; ?> }">
 
     <!-- ΠΡΟΪΟΝΤΑ ΙΔΙΑΣ ΚΑΤΗΓΟΡΙΑΣ -->
     <?php if ($same_products) : ?>
@@ -64,8 +64,8 @@ $default_open = $is_variable ? 'tech' : ($has_simple_attributes ? 'tech' : ($sam
             </div>
         <?php else : ?>
             <div class="rv-accordion-item">
-                <button @click="open = open === 'related' ? null : 'related'"
-                        :aria-expanded="open === 'related'">
+                <button @click="rel = !rel"
+                        :aria-expanded="rel">
                     <span><?php esc_html_e('Συνδυάζεται με', 'shma'); ?></span>
                     <div class="rv-accordion-arrow">
                         <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -76,7 +76,7 @@ $default_open = $is_variable ? 'tech' : ($has_simple_attributes ? 'tech' : ($sam
                     </div>
                 </button>
 
-                <div class="rv-products--list-only" x-show="open === 'related'" x-collapse>
+                <div class="rv-products--list-only" x-show="rel" x-collapse>
                     <?php $related_list(); ?>
                 </div>
             </div>

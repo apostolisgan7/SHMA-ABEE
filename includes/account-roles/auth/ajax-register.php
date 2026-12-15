@@ -74,8 +74,8 @@ function sigma_ajax_register() {
 
     $newsletter_optin = isset($_POST['newsletter_optin']) && $_POST['newsletter_optin'] === '1';
 
-    if ( in_array($type, ['company', 'municipality'], true) ) {
-        if ( $type === 'company' ) {
+    if ( in_array($type, ['customer', 'company', 'municipality'], true) ) {
+        if ( in_array($type, ['customer', 'company'], true) ) {
             $company_name = isset($_POST['company_name']) ? sanitize_text_field($_POST['company_name']) : '';
             if ( empty($company_name) ) {
                 $errors->add('company_required', __( 'Η επωνυμία εταιρείας είναι υποχρεωτική.', 'shma' ));
@@ -97,7 +97,7 @@ function sigma_ajax_register() {
             if (strlen($vat) !== 9) {
                 $errors->add('vat_format', __( 'Το ελληνικό ΑΦΜ πρέπει να έχει 9 ψηφία.', 'shma' ));
             }
-            if ($type === 'company' && ! sigma_validate_vat_vies('EL', $vat)) {
+            if (in_array($type, ['customer', 'company'], true) && ! sigma_validate_vat_vies('EL', $vat)) {
                 $errors->add('vat_invalid', __( 'Το ΑΦΜ δεν είναι έγκυρο στο VIES.', 'shma' ));
             }
         }
@@ -171,12 +171,12 @@ function sigma_ajax_register() {
     $admin_email  = sigma_get_registration_notify_emails();
     $site_name    = 'ΣΗΜΑ'; // χωρίς "ΑΒΕΕ" στα emails (αίτημα πελάτη)
     $contact_name = trim( $first_name . ' ' . $last_name );
-    $entity_name  = $type === 'company'
+    $entity_name  = in_array( $type, [ 'customer', 'company' ], true )
         ? ( isset( $company_name ) ? $company_name : '—' )
         : ( $type === 'municipality'
             ? ( isset( $municipality_name ) ? $municipality_name : '—' )
             : ( $contact_name ?: '—' ) );
-    $type_label   = $type === 'company' ? 'Εταιρεία' : ( $type === 'municipality' ? 'Δήμος' : 'Ιδιώτης' );
+    $type_label   = $type === 'company' ? 'Εταιρεία' : ( $type === 'municipality' ? 'Δήμος' : 'Κατασκευαστικός Κλάδος' );
     $approve_url  = admin_url( 'user-edit.php?user_id=' . $user_id );
 
     $subject = '[' . $site_name . '] Νέα εγγραφή προς έγκριση — ' . $entity_name;
@@ -202,7 +202,7 @@ function sigma_ajax_register() {
         [ 'Τύπος',      $type_label ],
         [ 'Επωνυμία',   $entity_name ],
     ];
-    if ( in_array( $type, [ 'company', 'municipality' ], true ) ) {
+    if ( in_array( $type, [ 'customer', 'company', 'municipality' ], true ) ) {
         $rows[] = [ 'Υπεύθυνος Επικοινωνίας', $contact_name ?: '—' ];
     }
     $rows[] = [ 'Email',    $email ];

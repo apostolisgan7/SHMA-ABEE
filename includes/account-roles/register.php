@@ -90,10 +90,10 @@ add_filter( 'woocommerce_registration_errors', function ( $errors ) {
     }
 
     // --- Company & Municipality
-    if ( in_array( $type, [ 'company', 'municipality' ], true ) ) {
+    if ( in_array( $type, [ 'customer', 'company', 'municipality' ], true ) ) {
 
         // Επωνυμία
-        if ( $type === 'company' && empty( $_POST['company_name'] ) ) {
+        if ( in_array( $type, [ 'customer', 'company' ], true ) && empty( $_POST['company_name'] ) ) {
             $errors->add(
                     'company_required',
                     __( 'Η επωνυμία εταιρείας είναι υποχρεωτική.', 'shma' )

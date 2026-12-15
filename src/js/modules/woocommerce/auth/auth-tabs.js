@@ -11,9 +11,9 @@ export function initTabs(overlay, { refreshPasswordElsAndBind, updatePasswordMet
         const muni     = overlay.querySelector('.js-municipality-name-field');
         const vat      = overlay.querySelector('.js-vat-field');
 
-        if (company)  company.style.display  = role === 'company'  ? '' : 'none';
+        if (company)  company.style.display  = (role === 'company' || role === 'customer') ? '' : 'none';
         if (muni)     muni.style.display     = role === 'municipality' ? '' : 'none';
-        if (vat)      vat.style.display      = (role === 'company' || role === 'municipality') ? '' : 'none';
+        if (vat)      vat.style.display      = role ? '' : 'none';
     }
 
     function movePillToButton(btn, animate = true) {

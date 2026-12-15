@@ -97,7 +97,7 @@ function sigma_ajax_register() {
             if (strlen($vat) !== 9) {
                 $errors->add('vat_format', __( 'Το ελληνικό ΑΦΜ πρέπει να έχει 9 ψηφία.', 'shma' ));
             }
-            if (in_array($type, ['customer', 'company'], true) && ! sigma_validate_vat_vies('EL', $vat)) {
+            if ($type === 'company' && ! sigma_validate_vat_vies('EL', $vat)) {
                 $errors->add('vat_invalid', __( 'Το ΑΦΜ δεν είναι έγκυρο στο VIES.', 'shma' ));
             }
         }

@@ -126,7 +126,7 @@ add_filter( 'woocommerce_registration_errors', function ( $errors ) {
             } else {
 
                 // VIES validation
-                if ( ! sigma_validate_vat_vies( 'EL', $vat ) ) {
+                if ( $type === 'company' && ! sigma_validate_vat_vies( 'EL', $vat ) ) {
                     $errors->add(
                             'vat_invalid',
                             __( 'Το ΑΦΜ δεν είναι έγκυρο στο VIES.', 'shma' )

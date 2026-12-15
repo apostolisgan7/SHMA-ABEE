@@ -27,6 +27,7 @@ function ruined_translation_strings() {
 
         // YITH quote email heading "Request #123" (empty in the plugin's el .po)
         'Request'          => 'Αίτημα',
+        'Qty'              => 'Ποσότητα',
 
         // WP core login error strings (surfaced by wp_signon() in the AJAX login handler)
         'Unknown email address. Check again or try your username.' => 'Άγνωστη διεύθυνση email. Ελέγξτε ξανά ή δοκιμάστε το όνομα χρήστη σας.',

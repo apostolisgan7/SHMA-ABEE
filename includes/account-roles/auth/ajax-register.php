@@ -42,11 +42,13 @@ function sigma_ajax_register() {
     $errors = new WP_Error();
 
     // Sanitize and validate customer type
-    $type = isset($_POST['sigma_customer_type']) ? sanitize_text_field($_POST['sigma_customer_type']) : 'customer';
+    $type = isset($_POST['sigma_customer_type']) ? sanitize_text_field($_POST['sigma_customer_type']) : '';
     $allowed_types = ['customer', 'company', 'municipality'];
 
-    if (!in_array($type, $allowed_types, true)) {
-        $errors->add('invalid_type', __( 'Invalid customer type.', 'shma' ));
+    if ( $type === '' ) {
+        $errors->add('type_required', __( 'Παρακαλώ επιλέξτε τύπο λογαριασμού (Φορείς Δημοσίου, Κατασκευαστικός Κλάδος ή Εταιρείες).', 'shma' ));
+    } elseif (!in_array($type, $allowed_types, true)) {
+        $errors->add('invalid_type', __( 'Μη έγκυρος τύπος λογαριασμού.', 'shma' ));
     }
 
     // Κοινά πεδία (Phone) — ίδιος κανόνας με το native WC registration path (register.php): Ελλάδα, 10 ψηφία

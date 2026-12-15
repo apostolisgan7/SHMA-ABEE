@@ -52,7 +52,7 @@ if (!defined('ABSPATH')) {
                  aria-label="<?php esc_attr_e('Επιλογή τύπου λογαριασμού', 'shma'); ?>">
                 <div class="sigma-auth-roles-pill" role="presentation"></div>
                 <button type="button"
-                        class="sigma-auth-role-btn is-active"
+                        class="sigma-auth-role-btn"
                         data-role="municipality"
                         role="tab"
                         id="tab-municipality"
@@ -66,7 +66,8 @@ if (!defined('ABSPATH')) {
                         data-role="customer"
                         role="tab"
                         id="tab-individual"
-                        aria-selected="true"
+                        aria-selected="false"
+                        tabindex="-1"
                         aria-controls="panel-individual">
                     <?php _e('Κατασκευαστικός Κλάδος', 'shma'); ?>
                 </button>

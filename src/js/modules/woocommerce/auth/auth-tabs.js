@@ -31,13 +31,13 @@ export function initTabs(overlay, { refreshPasswordElsAndBind, updatePasswordMet
     }
 
     function setInitialPillPosition() {
-        const activeBtn = overlay.querySelector('.sigma-auth-role-btn.is-active') || roleBtns[0];
+        // No role is chosen until the user clicks a tab: keep the pill hidden.
+        const activeBtn = overlay.querySelector('.sigma-auth-role-btn.is-active');
         if (activeBtn) movePillToButton(activeBtn, false);
+        else gsap.set(pill, { autoAlpha: 0 });
     }
 
-    // initial role sync
-    const initialBtn = overlay.querySelector('.sigma-auth-role-btn.is-active') || roleBtns[0];
-    if (initialBtn?.dataset?.role) syncFields(initialBtn.dataset.role);
+    syncFields('');
 
     roleBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -46,7 +46,10 @@ export function initTabs(overlay, { refreshPasswordElsAndBind, updatePasswordMet
             btn.classList.add('is-active');
             roleInputs.forEach(input => (input.value = role));
             syncFields(role);
-            movePillToButton(btn, true);
+            // first selection: place the pill instantly, then fade it in
+            const wasHidden = pill && Number(gsap.getProperty(pill, 'opacity')) === 0;
+            movePillToButton(btn, !wasHidden);
+            if (pill) gsap.to(pill, { autoAlpha: 1, duration: 0.2 });
             setTimeout(() => {
                 refreshPasswordElsAndBind();
                 updatePasswordMeter();

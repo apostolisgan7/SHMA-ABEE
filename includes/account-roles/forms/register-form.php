@@ -20,7 +20,7 @@ function sigma_auth_register_form() {
         <input type="hidden"
                name="sigma_customer_type"
                class="js-auth-role-input"
-               value="customer">
+               value="">
 
         <?php 
     // Get the form type (company, municipality, or default to individual)

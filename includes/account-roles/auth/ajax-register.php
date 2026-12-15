@@ -244,7 +244,7 @@ function sigma_ajax_register() {
     $user_message .= '<p style="margin:4px 0 0;color:#aaaaaa;font-size:13px;">Αίτηση εγγραφής</p>';
     $user_message .= '</td></tr>';
     $user_message .= '<tr><td style="padding:32px;">';
-    $user_message .= '<p style="margin:0 0 16px;font-size:15px;color:#333333;">Γεια σας <strong>' . esc_html( $entity_name ) . '</strong>,</p>';
+    $user_message .= '<p style="margin:0 0 16px;font-size:15px;color:#333333;">Καλωσήλθατε στη ΣΗΜΑ,</p>';
     $user_message .= '<p style="margin:0 0 16px;font-size:15px;color:#333333;">Λάβαμε την αίτησή σας για εγγραφή στην πλατφόρμα μας.</p>';
     $user_message .= '<p style="margin:0 0 24px;font-size:15px;color:#333333;">Η ομάδα μας θα την εξετάσει σύντομα και θα σας ειδοποιήσουμε μέσω email μόλις ο λογαριασμός σας ενεργοποιηθεί.</p>';
     $user_message .= '<div style="background:#f8f8f8;border-left:3px solid #1a1a1a;padding:14px 18px;border-radius:0 4px 4px 0;font-size:13px;color:#555555;">';

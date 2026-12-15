@@ -117,3 +117,5 @@ input[type="submit"] {
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+// Aeonik Pro's Greek "Το" kerning pair collapses T into o; kerning off fixes it.
+body { font-kerning: none; }

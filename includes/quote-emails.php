@@ -4,10 +4,9 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-// Prices hidden in quote emails/tables; PDF attachment (carries prices) disabled.
+// Prices hidden in quote emails/tables. The PDF is still attached; its totals block is emptied below.
 add_filter( 'pre_option_ywraq_quote_my_account_hide_price_new_quote', fn() => 'yes' );
 add_filter( 'pre_option_ywraq_hide_price', fn() => 'yes' );
-add_filter( 'pre_option_ywraq_pdf_attachment', fn() => 'no' );
 add_filter( 'ywraq_hide_prices_email_admin', '__return_true' );
 
 // The quote email table (sent quote) prints wc_price() unconditionally: blank it while the table renders.
@@ -49,3 +48,6 @@ add_action( 'woocommerce_email_order_details', function () {
 
 // Drop the "Hello from <site>!" tagline from WooCommerce emails (its source isn't in code, so strip it from the final HTML).
 add_filter( 'woocommerce_mail_content', fn( $html ) => preg_replace( '/Hello from [^<!]*!\s*/u', '', $html ) );
+
+// PDF template builder: drop the totals block (all prices). Unit price/Subtotal columns are switched off in YITH > PDF Template.
+add_filter( 'ywraq_pdf_builder_render_product_totals', '__return_empty_string' );

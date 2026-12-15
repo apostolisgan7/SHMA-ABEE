@@ -118,19 +118,9 @@
       flex-direction: column;
     }
 
-    // min-height:45vh / max-height:45vh made the photo grow with the phone's height (tall, narrow crop)
     &__slide-img {
       width: 100%;
       height: 250px;
-      min-height: 0;
-
-      img {
-        max-height: none;
-      }
-    }
-
-    &__swiper .swiper-wrapper {
-      align-items: stretch;
     }
 
   }

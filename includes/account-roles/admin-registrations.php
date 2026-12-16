@@ -82,12 +82,6 @@ function sigma_send_approval_email( $user ) {
     $site_name = 'ΣΗΜΑ';
     $login_url = wc_get_page_permalink( 'myaccount' );
 
-    $entity_name = get_user_meta( $user->ID, 'company_name', true )
-        ?: get_user_meta( $user->ID, 'municipality_name', true )
-        ?: trim( $user->first_name . ' ' . $user->last_name )
-        ?: get_user_meta( $user->ID, 'customer_name', true )
-        ?: $user->display_name;
-
     $subject = sprintf( __( 'Ο λογαριασμός σας εγκρίθηκε — %s', 'shma' ), $site_name );
 
     $msg  = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;">';
@@ -101,7 +95,7 @@ function sigma_send_approval_email( $user ) {
     $msg .= '</td></tr>';
 
     $msg .= '<tr><td style="padding:32px;">';
-    $msg .= '<p style="margin:0 0 16px;font-size:15px;color:#333;">Γεια σας <strong>' . esc_html( $entity_name ) . '</strong>,</p>';
+    $msg .= '<p style="margin:0 0 16px;font-size:15px;color:#333;">Καλωσήλθατε στη ΣΗΜΑ,</p>';
     $msg .= '<p style="margin:0 0 24px;font-size:15px;color:#333;">Ο λογαριασμός σας εγκρίθηκε! Μπορείτε πλέον να συνδεθείτε στην πλατφόρμα.</p>';
     $msg .= '<div style="text-align:center;margin:28px 0;">';
     $msg .= '<a href="' . esc_url( $login_url ) . '" style="display:inline-block;background:#1a1a1a;color:#ffffff;text-decoration:none;padding:13px 32px;border-radius:4px;font-size:14px;font-weight:bold;">Σύνδεση &rarr;</a>';
